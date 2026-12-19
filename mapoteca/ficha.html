@@ -146,7 +146,6 @@
       font-weight: 500;
     }
 
-    /* Abas das 7 fichas */
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -204,6 +203,16 @@
       word-break: break-word;
     }
 
+    .section-subtitle {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 1.25rem 0 0.6rem;
+    }
+    .section-subtitle:first-child { margin-top: 0; }
+
     .no-data {
       padding: 1.25rem;
       background: var(--bg);
@@ -213,7 +222,6 @@
       font-size: 0.92rem;
     }
 
-    /* Lightbox de Zoom */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -265,13 +273,17 @@
     `;
 
     function buildTabs(c) {
-      const f1 = c.ficha_1_identificacao || {};
-      const f2 = c.ficha_2_informacao;
-      const f3 = c.ficha_3_tipografia;
-      const f4 = c.ficha_4_ilustracoes;
-      const f5 = c.ficha_5_cor;
-      const f6 = c.ficha_6_categorizacao;
-      const f7 = c.ficha_7_design_informacao;
+      const f1 = c.identificacao || {};
+      const f2 = c.informacao;
+      const f3 = c.tipografia;
+      const f4 = c.ilustracoes;
+      const f5 = c.cor;
+      const f6 = c.categorizacao;
+      const f7 = c.design_informacao;
+
+      const func = f7?.funcionais || {};
+      const est = f7?.esteticos || {};
+      const cog = f7?.cognitivos || {};
 
       return [
         {
@@ -281,13 +293,14 @@
           html: `<dl class="data-grid">
             ${dlItem("Candidato", f1.candidato)}
             ${dlItem("Ano", f1.ano)}
+            ${dlItem("Década", f1.decada)}
             ${dlItem("Sexo", f1.sexo)}
             ${dlItem("Procedência", f1.procedencia)}
             ${dlItem("Natureza do Artefato", f1.natureza_artefato)}
             ${dlItem("Regime", f1.regime)}
             ${dlItem("Sistema Eleitoral", f1.sistema_eleitoral)}
-            ${dlItem("Ano da Eleição", f1.ano_eleicao)}
-            ${dlItem("Candidatura / Cargo", f1.candidatura)}
+            ${dlItem("Eleição", f1.eleicao)}
+            ${dlItem("Cargo", f1.cargo)}
             ${dlItem("Partido", f1.partido)}
             ${dlItem("Dados da Eleição", f1.dados_eleicao)}
             ${dlItem("Cidade / Escopo", f1.cidade)}
@@ -303,12 +316,11 @@
           hasData: Boolean(f2),
           html: f2
             ? `<dl class="data-grid">
-                ${dlItem("Hierarquia de Texto", f2.hierarquia_texto, true)}
-                ${dlItem("Hierarquia de Ilustração", f2.hierarquia_ilustracao, true)}
-                ${dlItem("Legibilidade (Texto)", f2.legibilidade_texto)}
-                ${dlItem("Legibilidade (Ilustração)", f2.legibilidade_ilustracao)}
+                ${dlItem("Hierarquia", f2.hierarquia, true)}
+                ${dlItem("Legibilidade", f2.legibilidade, true)}
+                ${dlItem("Entendimento", f2.entendimento)}
                 ${dlItem("Tema da Ilustração", f2.tema_ilustracao)}
-                ${dlItem("Formato do Cartaz", f2.formato_cartaz)}
+                ${dlItem("Formato", f2.formato)}
               </dl>`
             : `<div class="no-data">Ficha 2 (Análise da Informação) ainda não preenchida para este cartaz.</div>`
         },
@@ -318,19 +330,14 @@
           hasData: Boolean(f3),
           html: f3
             ? `<dl class="data-grid">
-                ${dlItem("Hierarquia Tipográfica", f3.hierarquia_tipografica, true)}
-                ${dlItem("Quantidade de Famílias", f3.quantidade_familias)}
-                ${dlItem("Famílias", f3.familias, true)}
-                ${dlItem("Serifas", f3.serifas)}
-                ${dlItem("Estilos", f3.estilos)}
-                ${dlItem("Caixas", f3.caixas)}
-                ${dlItem("Alinhamentos", f3.alinhamentos, true)}
-                ${dlItem("Texto: Nome", f3.transcricao?.nome)}
-                ${dlItem("Texto: Cargo", f3.transcricao?.cargo)}
-                ${dlItem("Texto: Número", f3.transcricao?.numero)}
-                ${dlItem("Texto: Coligação", f3.transcricao?.coligacao)}
-                ${dlItem("Texto: Slogan", f3.transcricao?.slogan, true)}
-                ${dlItem("Texto: Outros", f3.transcricao?.outros, true)}
+                ${dlItem("Hierarquia Tipográfica", f3.hierarquia, true)}
+                ${dlItem("Qtd. de Famílias", f3.qtd_familias)}
+                ${dlItem("Classificação", f3.classificacao, true)}
+                ${dlItem("Serifa", f3.serifa)}
+                ${dlItem("Estilo", f3.estilo)}
+                ${dlItem("Caixa", f3.caixa)}
+                ${dlItem("Alinhamento", f3.alinhamento, true)}
+                ${dlItem("Transcrição dos Textos", f3.transcricao, true)}
               </dl>`
             : `<div class="no-data">Ficha 3 (Análise Tipográfica) ainda não preenchida para este cartaz.</div>`
         },
@@ -341,12 +348,12 @@
           html: f4
             ? `<dl class="data-grid">
                 ${dlItem("Nº de Ilustrações", f4.numero_ilustracoes)}
-                ${dlItem("Elementos de Suporte", f4.elementos_suporte_principal)}
-                ${dlItem("Posições", f4.posicoes, true)}
-                ${dlItem("Sentidos", f4.sentidos)}
-                ${dlItem("Tema Principal", f4.tema_principal)}
-                ${dlItem("Técnica Principal", f4.tecnica_principal)}
-                ${dlItem("Descrição Secundária", f4.descricao_secundaria, true)}
+                ${dlItem("Elementos de Suporte", f4.elementos_suporte)}
+                ${dlItem("Posição", f4.posicao, true)}
+                ${dlItem("Sentido", f4.sentido)}
+                ${dlItem("Tema", f4.tema)}
+                ${dlItem("Técnica", f4.tecnica)}
+                ${dlItem("Descrição", f4.descricao, true)}
               </dl>`
             : `<div class="no-data">Ficha 4 (Análise das Ilustrações) ainda não vinculada a este cartaz.</div>`
         },
@@ -356,14 +363,11 @@
           hasData: Boolean(f5),
           html: f5
             ? `<dl class="data-grid">
-                ${dlItem("Cores Principais", f5.cores_principais)}
-                ${dlItem("Cores Secundárias", f5.cores_secundarias)}
-                ${dlItem("Legibilidade Cor (Texto)", f5.legibilidade_cor_texto)}
-                ${dlItem("Legibilidade Cor (Ilustração)", f5.legibilidade_cor_ilustra)}
-                ${dlItem("Uso Cor Ilustração Principal", f5.info_uso_cor_ilustra_principal)}
-                ${dlItem("Cor Ilustração Principal", f5.cor_ilustra_principal)}
-                ${dlItem("Legibilidade Cor de Fundo", f5.legibilidade_cor_fundo)}
-                ${dlItem("Ênfase na Hierarquia", f5.cor_hierarquia_texto)}
+                ${dlItem("Cores — Info. Principal", f5.cores_principal)}
+                ${dlItem("Cores — Info. Secundária", f5.cores_secundaria)}
+                ${dlItem("Legibilidade da Cor", f5.legibilidade_cor, true)}
+                ${dlItem("Uso Chapado / Reticulado", f5.uso_chapado_reticulado)}
+                ${dlItem("Ênfase na Hierarquia", f5.enfase_hierarquia)}
               </dl>`
             : `<div class="no-data">Ficha 5 (Análise de Uso da Cor) ainda não preenchida para este cartaz.</div>`
         },
@@ -384,11 +388,29 @@
           label: "7. Design da Info.",
           hasData: Boolean(f7),
           html: f7
-            ? `<dl class="data-grid">
-                ${dlItem("Princípios Funcionais (Estrutura, Clareza, Simplicidade, Ênfase, Unidade)", f7.principios_funcionais, true)}
-                ${dlItem("Princípios Estéticos (Harmonia, Proporção)", f7.principios_esteticos, true)}
-                ${dlItem("Princípios Cognitivos (Atenção, Recepção, Memorização, Aprendizado, Mudança de Atitude)", f7.principios_cognitivos, true)}
-              </dl>`
+            ? `
+              <div class="section-subtitle">Princípios Funcionais</div>
+              <dl class="data-grid">
+                ${dlItem("Estrutura", func.estrutura)}
+                ${dlItem("Clareza", func.clareza)}
+                ${dlItem("Simplicidade", func.simplicidade)}
+                ${dlItem("Ênfase", func.enfase)}
+                ${dlItem("Unidade", func.unidade)}
+              </dl>
+              <div class="section-subtitle">Princípios Estéticos</div>
+              <dl class="data-grid">
+                ${dlItem("Harmonia", est.harmonia)}
+                ${dlItem("Proporção", est.proporcao)}
+              </dl>
+              <div class="section-subtitle">Princípios Cognitivos</div>
+              <dl class="data-grid">
+                ${dlItem("Atenção", cog.atencao)}
+                ${dlItem("Recepção", cog.recepcao)}
+                ${dlItem("Memorização", cog.memorizacao)}
+                ${dlItem("Aprendizado", cog.aprendizado)}
+                ${dlItem("Mudança de Atitude", cog.mudanca_atitude)}
+              </dl>
+            `
             : `<div class="no-data">Ficha 7 (Análise do Design da Informação) ainda não preenchida para este cartaz.</div>`
         }
       ];
@@ -403,8 +425,8 @@
         const res = await fetch("data/acervo.json");
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        const cartazes = data.cartazes || [];
-        const idx = cartazes.findIndex((c) => c.id === id);
+        const cartazes = Array.isArray(data) ? data : (data.cartazes || []);
+        const idx = cartazes.findIndex((c) => Number(c.id) === id);
         const c = cartazes[idx >= 0 ? idx : 0];
 
         if (!c) {
@@ -412,7 +434,7 @@
           return;
         }
 
-        const f1 = c.ficha_1_identificacao || {};
+        const f1 = c.identificacao || {};
         document.title = `#${c.id} ${f1.candidato || ""} · Acervo de Cartazes Políticos`;
 
         const prev = cartazes[idx - 1];
@@ -422,8 +444,9 @@
           ${next ? `<a href="ficha.html?id=${next.id}">#${String(next.id).padStart(2, "0")} →</a>` : ""}
         `;
 
-        const primaryImg = c.imagem_webp || `img/${c.arquivo_original}`;
-        const fallbackImg = c.arquivo_original ? `img/${c.arquivo_original}` : "";
+        const idPad = String(c.id).padStart(2, "0");
+        const primaryImg = c.imagem || `img/${idPad}.jpg`;
+        const fallbackImg = `img/${idPad}.jpg`;
         const tabs = buildTabs(c);
 
         main.innerHTML = `
@@ -433,11 +456,11 @@
               src="${primaryImg}"
               data-fallback="${fallbackImg}"
               alt="Cartaz de ${f1.candidato || "Candidato"}"
-              onerror="if(this.dataset.fallback && !this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}"
+              onerror="if(this.dataset.fallback && !this.dataset.tried && this.src !== this.dataset.fallback){this.dataset.tried='1';this.src=this.dataset.fallback;}else{this.style.display='none';}"
               onclick="document.getElementById('lightbox-img').src=this.src;document.getElementById('lightbox').classList.add('open');"
             />
             <div class="poster-caption">
-              <span>Cartaz #${String(c.id).padStart(2, "0")} · ${c.arquivo_original || ""}</span>
+              <span>Cartaz #${idPad} · ${primaryImg}</span>
               <span>Clique na imagem para ampliar</span>
             </div>
           </aside>
@@ -447,7 +470,7 @@
             <h1>${f1.candidato || "Sem identificação"}</h1>
             <div class="summary-tags">
               ${f1.ano ? `<span class="tag">${f1.ano}</span>` : ""}
-              ${f1.candidatura ? `<span class="tag">${f1.candidatura}</span>` : ""}
+              ${f1.cargo ? `<span class="tag">${f1.cargo}</span>` : ""}
               ${f1.regime ? `<span class="tag">${f1.regime}</span>` : ""}
               ${f1.partido ? `<span class="tag">${f1.partido}</span>` : ""}
               ${f1.cidade ? `<span class="tag">${f1.cidade}</span>` : ""}

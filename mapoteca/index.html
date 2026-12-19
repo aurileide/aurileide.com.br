@@ -59,7 +59,6 @@
       font-size: 0.96rem;
     }
 
-    /* Filtros */
     .filters {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -135,7 +134,6 @@
     }
     .btn-clear:hover { background: var(--accent-soft); border-color: var(--accent); }
 
-    /* Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -445,7 +443,6 @@
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
-        // Suporta tanto o array direto quanto o objeto { cartazes: [...] }
         state.cartazes = Array.isArray(data) ? data : (data.cartazes || []);
 
         populateSelect("f-decade", state.cartazes.map((c) => getDecade(c.identificacao?.ano)));
