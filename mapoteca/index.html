@@ -441,3 +441,68 @@
     async function init() {
       try {
         const res = await fetch("data/acervo.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        if (data.projeto) document.getElementById("project-title").textContent = data.projeto;
+        if (data.pesquisadora) document.getElementById("researcher-name").textContent = data.pesquisadora;
+
+        state.cartazes = data.cartazes || [];
+
+        populateSelect("f-decade", state.cartazes.map((c) => getDecade(c.ficha_1_identificacao?.ano)));
+        populateSelect("f-regime", state.cartazes.map((c) => c.ficha_1_identificacao?.regime));
+        populateSelect("f-cargo", state.cartazes.map((c) => c.ficha_1_identificacao?.candidatura));
+        populateSelect("f-cidade", state.cartazes.map((c) => c.ficha_1_identificacao?.cidade));
+
+        render();
+      } catch (err) {
+        document.getElementById("gallery").innerHTML =
+          `<div class="empty-state">Erro ao carregar <code>data/acervo.json</code>: ${err.message}</div>`;
+        document.getElementById("result-count").textContent = "Falha ao carregar dados";
+      }
+    }
+
+    document.getElementById("f-search").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      render();
+    });
+    document.getElementById("f-decade").addEventListener("change", (e) => {
+      state.decade = e.target.value;
+      render();
+    });
+    document.getElementById("f-regime").addEventListener("change", (e) => {
+      state.regime = e.target.value;
+      render();
+    });
+    document.getElementById("f-cargo").addEventListener("change", (e) => {
+      state.cargo = e.target.value;
+      render();
+    });
+    document.getElementById("f-cidade").addEventListener("change", (e) => {
+      state.cidade = e.target.value;
+      render();
+    });
+    document.getElementById("f-analyzed").addEventListener("change", (e) => {
+      state.onlyAnalyzed = e.target.checked;
+      render();
+    });
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      state.search = "";
+      state.decade = "";
+      state.regime = "";
+      state.cargo = "";
+      state.cidade = "";
+      state.onlyAnalyzed = false;
+      document.getElementById("f-search").value = "";
+      document.getElementById("f-decade").value = "";
+      document.getElementById("f-regime").value = "";
+      document.getElementById("f-cargo").value = "";
+      document.getElementById("f-cidade").value = "";
+      document.getElementById("f-analyzed").checked = false;
+      render();
+    });
+
+    init();
+  </script>
+</body>
+</html>
