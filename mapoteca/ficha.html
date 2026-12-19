@@ -3,485 +3,354 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ficha de Catalogação · Acervo de Cartazes Políticos</title>
+  <title>Ficha de Análise — Mapoteca de Cartazes Políticos (CE)</title>
   <style>
     :root {
-      --bg: #f6f4ef;
+      --bg: #f6f4f0;
       --surface: #ffffff;
-      --text: #1c1b18;
-      --muted: #5e5a52;
-      --line: #ddd8ce;
-      --accent: #1f3a5f;
-      --accent-soft: #e8eef5;
-      --radius: 10px;
+      --ink: #1e1d1a;
+      --muted: #5f5b53;
+      --accent: #8c2d19;
+      --border: #ddd8cf;
+      --radius: 8px;
     }
 
-    * { box-sizing: border-box; }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.5;
     }
 
     header {
       background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      padding: 1rem 1.25rem;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .topbar {
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 1rem;
     }
-
-    .back-link {
-      text-decoration: none;
+    header a {
       color: var(--accent);
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    .nav-btns {
-      display: flex;
-      gap: 0.5rem;
-    }
-
-    .nav-btns a {
       text-decoration: none;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.85rem;
+      font-weight: 600;
+      font-size: 0.95rem;
     }
-    .nav-btns a:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .header-meta { font-size: 0.85rem; color: var(--muted); }
 
-    .layout {
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
       display: grid;
       grid-template-columns: minmax(280px, 420px) 1fr;
-      gap: 1.5rem;
-      padding: 1.75rem 1.25rem 3rem;
+      gap: 2rem;
       align-items: start;
     }
-
     @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; }
+      main { grid-template-columns: 1fr; }
     }
 
-    .poster-box {
+    /* Coluna da Imagem */
+    .poster-card {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 0.75rem;
+      padding: 1rem;
       position: sticky;
-      top: 1rem;
+      top: 1.5rem;
     }
-
-    @media (max-width: 860px) {
-      .poster-box { position: static; }
+    .poster-wrapper {
+      overflow: hidden;
+      border-radius: 4px;
+      background: #eae6de;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
     }
-
-    .poster-box img {
+    .poster-wrapper img {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 6px;
-      cursor: zoom-in;
-      background: #eae6de;
+      transition: transform 0.25s ease;
     }
-
+    .poster-wrapper.zoomed { cursor: zoom-out; overflow: auto; max-height: 75vh; }
+    .poster-wrapper.zoomed img { transform: scale(2); transform-origin: top left; }
     .poster-caption {
-      margin-top: 0.6rem;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
     }
 
-    .panel {
+    /* Coluna das Fichas */
+    .ficha-panel {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.5rem;
+      overflow: hidden;
     }
-
-    .eyebrow {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
+    .ficha-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
     }
+    .ficha-header h1 { font-size: 1.35rem; margin-bottom: 0.25rem; }
+    .ficha-header p { color: var(--muted); font-size: 0.9rem; }
 
-    h1 {
-      margin: 0.2rem 0 0.5rem;
-      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-      letter-spacing: -0.02em;
-    }
-
-    .summary-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .tag {
-      font-size: 0.78rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    /* Abas das 7 fichas */
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.35rem;
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: #faf9f6;
+      padding: 0 0.75rem;
+      gap: 0.25rem;
     }
-
     .tab-btn {
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--text);
-      padding: 0.4rem 0.7rem;
-      border-radius: 6px;
-      font-size: 0.82rem;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.8rem 0.9rem;
+      font-size: 0.85rem;
       font-weight: 600;
+      color: var(--muted);
       cursor: pointer;
     }
-
     .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
-    .tab-btn.empty {
-      opacity: 0.55;
-    }
+    .tab-content { padding: 1.5rem; display: none; }
+    .tab-content.active { display: block; }
 
-    dl.data-grid {
+    .field-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 0.9rem 1.2rem;
-      margin: 0;
+      gap: 1rem;
     }
-
-    dl.data-grid .full {
-      grid-column: 1 / -1;
+    .field {
+      border-bottom: 1px solid #f0ede7;
+      padding-bottom: 0.6rem;
     }
-
-    dt {
-      font-size: 0.76rem;
+    .field.full { grid-column: 1 / -1; }
+    .field-label {
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.2rem;
     }
+    .field-value { font-size: 0.95rem; font-weight: 500; }
+    .empty { color: #a39e93; font-style: italic; font-weight: 400; }
 
-    dd {
-      margin: 0;
-      font-size: 0.95rem;
-      color: var(--text);
-      word-break: break-word;
+    .section-subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 1.25rem 0 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
-
-    .no-data {
-      padding: 1.25rem;
-      background: var(--bg);
-      border: 1px dashed var(--line);
-      border-radius: 8px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* Lightbox de Zoom */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 15, 14, 0.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      z-index: 1000;
-      cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 95vw;
-      max-height: 92vh;
-      object-fit: contain;
-      border-radius: 6px;
-    }
+    .section-subtitle:first-child { margin-top: 0; }
   </style>
 </head>
 <body>
   <header>
-    <div class="container topbar">
-      <a class="back-link" href="index.html">← Voltar para a galeria</a>
-      <div class="nav-btns" id="nav-btns"></div>
-    </div>
+    <a href="index.html">← Voltar ao Acervo</a>
+    <span class="header-meta" id="codigo-badge">Ficha Catalográfica</span>
   </header>
 
-  <main class="container layout" id="main">
-    <p style="padding: 1rem;">Carregando ficha...</p>
+  <main>
+    <aside class="poster-card">
+      <div class="poster-wrapper" id="posterZoom" title="Clique para dar zoom">
+        <img id="posterImg" src="" alt="Cartaz político do Ceará" />
+      </div>
+      <div class="poster-caption">
+        <span id="posterFile">—</span>
+        <span>Clique na imagem para zoom</span>
+      </div>
+    </aside>
+
+    <section class="ficha-panel">
+      <div class="ficha-header">
+        <h1 id="tituloCartaz">Carregando cartaz...</h1>
+        <p id="subtituloCartaz"></p>
+      </div>
+
+      <nav class="tabs" id="tabsNav">
+        <button class="tab-btn active" data-tab="f1">1. Identificação</button>
+        <button class="tab-btn" data-tab="f2">2. Informação</button>
+        <button class="tab-btn" data-tab="f3">3. Tipografia</button>
+        <button class="tab-btn" data-tab="f4">4. Ilustrações</button>
+        <button class="tab-btn" data-tab="f5">5. Cor</button>
+        <button class="tab-btn" data-tab="f6">6. Categorização</button>
+        <button class="tab-btn" data-tab="f7">7. Design da Informação</button>
+      </nav>
+
+      <div id="f1" class="tab-content active"></div>
+      <div id="f2" class="tab-content"></div>
+      <div id="f3" class="tab-content"></div>
+      <div id="f4" class="tab-content"></div>
+      <div id="f5" class="tab-content"></div>
+      <div id="f6" class="tab-content"></div>
+      <div id="f7" class="tab-content"></div>
+    </section>
   </main>
 
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightbox-img" alt="Visualização ampliada do cartaz" />
-  </div>
-
   <script>
-    const formatVal = (v) => {
-      if (v === null || v === undefined || v === "") return "—";
-      if (Array.isArray(v)) return v.length ? v.join(" · ") : "—";
-      return String(v);
+    // Controle de zoom
+    const zoomBox = document.getElementById('posterZoom');
+    zoomBox.addEventListener('click', () => zoomBox.classList.toggle('zoomed'));
+
+    // Controle de abas
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    const val = (v) => {
+      if (v === null || v === undefined || v === '' || (Array.isArray(v) && v.length === 0)) {
+        return '<span class="empty">Não preenchido</span>';
+      }
+      return Array.isArray(v) ? v.join(', ') : v;
     };
 
-    const dlItem = (label, value, full = false) => `
-      <div class="${full ? "full" : ""}">
-        <dt>${label}</dt>
-        <dd>${formatVal(value)}</dd>
+    const renderFields = (pairs) => `
+      <div class="field-grid">
+        ${pairs.map(([label, value, full]) => `
+          <div class="field ${full ? 'full' : ''}">
+            <div class="field-label">${label}</div>
+            <div class="field-value">${val(value)}</div>
+          </div>
+        `).join('')}
       </div>
     `;
 
-    function buildTabs(c) {
-      const f1 = c.ficha_1_identificacao || {};
-      const f2 = c.ficha_2_informacao;
-      const f3 = c.ficha_3_tipografia;
-      const f4 = c.ficha_4_ilustracoes;
-      const f5 = c.ficha_5_cor;
-      const f6 = c.ficha_6_categorizacao;
-      const f7 = c.ficha_7_design_informacao;
-
-      return [
-        {
-          id: "f1",
-          label: "1. Identificação",
-          hasData: true,
-          html: `<dl class="data-grid">
-            ${dlItem("Candidato", f1.candidato)}
-            ${dlItem("Ano", f1.ano)}
-            ${dlItem("Sexo", f1.sexo)}
-            ${dlItem("Procedência", f1.procedencia)}
-            ${dlItem("Natureza do Artefato", f1.natureza_artefato)}
-            ${dlItem("Regime", f1.regime)}
-            ${dlItem("Sistema Eleitoral", f1.sistema_eleitoral)}
-            ${dlItem("Ano da Eleição", f1.ano_eleicao)}
-            ${dlItem("Candidatura / Cargo", f1.candidatura)}
-            ${dlItem("Partido", f1.partido)}
-            ${dlItem("Dados da Eleição", f1.dados_eleicao)}
-            ${dlItem("Cidade / Escopo", f1.cidade)}
-            ${dlItem("Novato", f1.novato)}
-            ${dlItem("Eleito", f1.eleito)}
-            ${f1.voto ? dlItem("Regra do Voto", f1.voto, true) : ""}
-            ${f1.epoca ? dlItem("Contexto de Época", f1.epoca, true) : ""}
-          </dl>`
-        },
-        {
-          id: "f2",
-          label: "2. Informação",
-          hasData: Boolean(f2),
-          html: f2
-            ? `<dl class="data-grid">
-                ${dlItem("Hierarquia de Texto", f2.hierarquia_texto, true)}
-                ${dlItem("Hierarquia de Ilustração", f2.hierarquia_ilustracao, true)}
-                ${dlItem("Legibilidade (Texto)", f2.legibilidade_texto)}
-                ${dlItem("Legibilidade (Ilustração)", f2.legibilidade_ilustracao)}
-                ${dlItem("Tema da Ilustração", f2.tema_ilustracao)}
-                ${dlItem("Formato do Cartaz", f2.formato_cartaz)}
-              </dl>`
-            : `<div class="no-data">Ficha 2 (Análise da Informação) ainda não preenchida para este cartaz.</div>`
-        },
-        {
-          id: "f3",
-          label: "3. Tipografia",
-          hasData: Boolean(f3),
-          html: f3
-            ? `<dl class="data-grid">
-                ${dlItem("Hierarquia Tipográfica", f3.hierarquia_tipografica, true)}
-                ${dlItem("Quantidade de Famílias", f3.quantidade_familias)}
-                ${dlItem("Famílias", f3.familias, true)}
-                ${dlItem("Serifas", f3.serifas)}
-                ${dlItem("Estilos", f3.estilos)}
-                ${dlItem("Caixas", f3.caixas)}
-                ${dlItem("Alinhamentos", f3.alinhamentos, true)}
-                ${dlItem("Texto: Nome", f3.transcricao?.nome)}
-                ${dlItem("Texto: Cargo", f3.transcricao?.cargo)}
-                ${dlItem("Texto: Número", f3.transcricao?.numero)}
-                ${dlItem("Texto: Coligação", f3.transcricao?.coligacao)}
-                ${dlItem("Texto: Slogan", f3.transcricao?.slogan, true)}
-                ${dlItem("Texto: Outros", f3.transcricao?.outros, true)}
-              </dl>`
-            : `<div class="no-data">Ficha 3 (Análise Tipográfica) ainda não preenchida para este cartaz.</div>`
-        },
-        {
-          id: "f4",
-          label: "4. Ilustrações",
-          hasData: Boolean(f4),
-          html: f4
-            ? `<dl class="data-grid">
-                ${dlItem("Nº de Ilustrações", f4.numero_ilustracoes)}
-                ${dlItem("Elementos de Suporte", f4.elementos_suporte_principal)}
-                ${dlItem("Posições", f4.posicoes, true)}
-                ${dlItem("Sentidos", f4.sentidos)}
-                ${dlItem("Tema Principal", f4.tema_principal)}
-                ${dlItem("Técnica Principal", f4.tecnica_principal)}
-                ${dlItem("Descrição Secundária", f4.descricao_secundaria, true)}
-              </dl>`
-            : `<div class="no-data">Ficha 4 (Análise das Ilustrações) ainda não vinculada a este cartaz.</div>`
-        },
-        {
-          id: "f5",
-          label: "5. Cor",
-          hasData: Boolean(f5),
-          html: f5
-            ? `<dl class="data-grid">
-                ${dlItem("Cores Principais", f5.cores_principais)}
-                ${dlItem("Cores Secundárias", f5.cores_secundarias)}
-                ${dlItem("Legibilidade Cor (Texto)", f5.legibilidade_cor_texto)}
-                ${dlItem("Legibilidade Cor (Ilustração)", f5.legibilidade_cor_ilustra)}
-                ${dlItem("Uso Cor Ilustração Principal", f5.info_uso_cor_ilustra_principal)}
-                ${dlItem("Cor Ilustração Principal", f5.cor_ilustra_principal)}
-                ${dlItem("Legibilidade Cor de Fundo", f5.legibilidade_cor_fundo)}
-                ${dlItem("Ênfase na Hierarquia", f5.cor_hierarquia_texto)}
-              </dl>`
-            : `<div class="no-data">Ficha 5 (Análise de Uso da Cor) ainda não preenchida para este cartaz.</div>`
-        },
-        {
-          id: "f6",
-          label: "6. Categorização",
-          hasData: Boolean(f6),
-          html: f6
-            ? `<dl class="data-grid">
-                ${dlItem("Dimensão Estética da Imagem", f6.dimensao_estetica_imagem, true)}
-                ${dlItem("Dimensão Semântica do Texto", f6.dimensao_semantica_texto)}
-                ${dlItem("Função do Cartaz", f6.funcao_cartaz)}
-              </dl>`
-            : `<div class="no-data">Ficha 6 (Categorização do Cartaz) ainda não preenchida para este cartaz.</div>`
-        },
-        {
-          id: "f7",
-          label: "7. Design da Info.",
-          hasData: Boolean(f7),
-          html: f7
-            ? `<dl class="data-grid">
-                ${dlItem("Princípios Funcionais (Estrutura, Clareza, Simplicidade, Ênfase, Unidade)", f7.principios_funcionais, true)}
-                ${dlItem("Princípios Estéticos (Harmonia, Proporção)", f7.principios_esteticos, true)}
-                ${dlItem("Princípios Cognitivos (Atenção, Recepção, Memorização, Aprendizado, Mudança de Atitude)", f7.principios_cognitivos, true)}
-              </dl>`
-            : `<div class="no-data">Ficha 7 (Análise do Design da Informação) ainda não preenchida para este cartaz.</div>`
-        }
-      ];
-    }
-
-    async function init() {
+    async function carregarFicha() {
       const params = new URLSearchParams(window.location.search);
-      const id = Number(params.get("id")) || 1;
-      const main = document.getElementById("main");
+      const id = Number(params.get('id')) || 1;
 
       try {
-        const res = await fetch("data/acervo.json");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const cartazes = data.cartazes || [];
-        const idx = cartazes.findIndex((c) => c.id === id);
-        const c = cartazes[idx >= 0 ? idx : 0];
+        const res = await fetch('data/acervo.json');
+        const acervo = await res.json();
+        const item = acervo.find(c => Number(c.id) === id) || acervo[0];
 
-        if (!c) {
-          main.innerHTML = `<div class="no-data">Cartaz não encontrado.</div>`;
+        if (!item) {
+          document.getElementById('tituloCartaz').textContent = 'Nenhum registro encontrado';
           return;
         }
 
-        const f1 = c.ficha_1_identificacao || {};
-        document.title = `#${c.id} ${f1.candidato || ""} · Acervo de Cartazes Políticos`;
+        const f1 = item.identificacao || {};
+        const f2 = item.informacao || {};
+        const f3 = item.tipografia || {};
+        const f4 = item.ilustracoes || {};
+        const f5 = item.cor || {};
+        const f6 = item.categorizacao || {};
+        const f7 = item.design_informacao || {};
 
-        const prev = cartazes[idx - 1];
-        const next = cartazes[idx + 1];
-        document.getElementById("nav-btns").innerHTML = `
-          ${prev ? `<a href="ficha.html?id=${prev.id}">← #${String(prev.id).padStart(2, "0")}</a>` : ""}
-          ${next ? `<a href="ficha.html?id=${next.id}">#${String(next.id).padStart(2, "0")} →</a>` : ""}
+        document.getElementById('codigo-badge').textContent = `Registro #${String(item.id).padStart(2, '0')}`;
+        document.getElementById('tituloCartaz').textContent = f1.candidato || `Cartaz #${item.id}`;
+        document.getElementById('subtituloCartaz').textContent = [f1.cargo, f1.partido, f1.cidade, f1.ano].filter(Boolean).join(' • ');
+        document.getElementById('posterImg').src = item.imagem || '';
+        document.getElementById('posterFile').textContent = item.imagem || 'sem imagem';
+
+        document.getElementById('f1').innerHTML = renderFields([
+          ['Candidato', f1.candidato],
+          ['Ano', f1.ano],
+          ['Eleição', f1.eleicao],
+          ['Regime', f1.regime],
+          ['Sistema Eleitoral', f1.sistema_eleitoral],
+          ['Cargo', f1.cargo],
+          ['Partido', f1.partido],
+          ['Cidade', f1.cidade]
+        ]);
+
+        document.getElementById('f2').innerHTML = renderFields([
+          ['Hierarquia', f2.hierarquia],
+          ['Legibilidade', f2.legibilidade],
+          ['Entendimento', f2.entendimento],
+          ['Tema da Ilustração', f2.tema_ilustracao],
+          ['Formato', f2.formato]
+        ]);
+
+        document.getElementById('f3').innerHTML = renderFields([
+          ['Hierarquia Tipográfica', f3.hierarquia],
+          ['Qtd. de Famílias', f3.qtd_familias],
+          ['Classificação', f3.classificacao],
+          ['Serifa', f3.serifa],
+          ['Estilo', f3.estilo],
+          ['Caixa', f3.caixa],
+          ['Alinhamento', f3.alinhamento],
+          ['Transcrição dos Textos', f3.transcricao, true]
+        ]);
+
+        document.getElementById('f4').innerHTML = renderFields([
+          ['Nº de Ilustrações', f4.numero_ilustracoes],
+          ['Elementos de Suporte', f4.elementos_suporte],
+          ['Posição', f4.posicao],
+          ['Sentido', f4.sentido],
+          ['Tema', f4.tema],
+          ['Técnica', f4.tecnica],
+          ['Descrição', f4.descricao, true]
+        ]);
+
+        document.getElementById('f5').innerHTML = renderFields([
+          ['Cores — Info. Principal', f5.cores_principal],
+          ['Cores — Info. Secundária', f5.cores_secundaria],
+          ['Legibilidade da Cor', f5.legibilidade_cor],
+          ['Chapado / Reticulado', f5.uso_chapado_reticulado],
+          ['Ênfase na Hierarquia', f5.enfase_hierarquia]
+        ]);
+
+        document.getElementById('f6').innerHTML = renderFields([
+          ['Dimensão Estética da Imagem', f6.dimensao_estetica_imagem],
+          ['Dimensão Semântica do Texto', f6.dimensao_semantica_texto],
+          ['Função do Cartaz', f6.funcao_cartaz]
+        ]);
+
+        const func = f7.funcionais || {};
+        const est = f7.esteticos || {};
+        const cog = f7.cognitivos || {};
+        document.getElementById('f7').innerHTML = `
+          <div class="section-subtitle">Princípios Funcionais</div>
+          ${renderFields([
+            ['Estrutura', func.estrutura],
+            ['Clareza', func.clareza],
+            ['Simplicidade', func.simplicidade],
+            ['Ênfase', func.enfase],
+            ['Unidade', func.unidade]
+          ])}
+          <div class="section-subtitle">Princípios Estéticos</div>
+          ${renderFields([
+            ['Harmonia', est.harmonia],
+            ['Proporção', est.proporcao]
+          ])}
+          <div class="section-subtitle">Princípios Cognitivos</div>
+          ${renderFields([
+            ['Atenção', cog.atencao],
+            ['Recepção', cog.recepcao],
+            ['Memorização', cog.memorizacao],
+            ['Aprendizado', cog.aprendizado],
+            ['Mudança de Atitude', cog.mudanca_atitude]
+          ])}
         `;
-
-        const primaryImg = c.imagem_webp || `img/${c.arquivo_original}`;
-        const fallbackImg = c.arquivo_original ? `img/${c.arquivo_original}` : "";
-        const tabs = buildTabs(c);
-
-        main.innerHTML = `
-          <aside class="poster-box">
-            <img
-              id="poster-img"
-              src="${primaryImg}"
-              data-fallback="${fallbackImg}"
-              alt="Cartaz de ${f1.candidato || "Candidato"}"
-              onerror="if(this.dataset.fallback && !this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}"
-              onclick="document.getElementById('lightbox-img').src=this.src;document.getElementById('lightbox').classList.add('open');"
-            />
-            <div class="poster-caption">
-              <span>Cartaz #${String(c.id).padStart(2, "0")} · ${c.arquivo_original || ""}</span>
-              <span>Clique na imagem para ampliar</span>
-            </div>
-          </aside>
-
-          <section class="panel">
-            <div class="eyebrow">Ficha de Catalogação · Acervo 1945–1996</div>
-            <h1>${f1.candidato || "Sem identificação"}</h1>
-            <div class="summary-tags">
-              ${f1.ano ? `<span class="tag">${f1.ano}</span>` : ""}
-              ${f1.candidatura ? `<span class="tag">${f1.candidatura}</span>` : ""}
-              ${f1.regime ? `<span class="tag">${f1.regime}</span>` : ""}
-              ${f1.partido ? `<span class="tag">${f1.partido}</span>` : ""}
-              ${f1.cidade ? `<span class="tag">${f1.cidade}</span>` : ""}
-            </div>
-
-            <div class="tabs" role="tablist">
-              ${tabs.map((t, i) => `
-                <button
-                  type="button"
-                  class="tab-btn ${i === 0 ? "active" : ""} ${!t.hasData ? "empty" : ""}"
-                  data-tab="${t.id}"
-                >${t.label}</button>
-              `).join("")}
-            </div>
-
-            <div id="tab-content">${tabs[0].html}</div>
-          </section>
-        `;
-
-        const content = document.getElementById("tab-content");
-        document.querySelectorAll(".tab-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            const selected = tabs.find((t) => t.id === btn.dataset.tab);
-            content.innerHTML = selected.html;
-          });
-        });
       } catch (err) {
-        main.innerHTML = `<div class="no-data">Erro ao carregar <code>data/acervo.json</code>: ${err.message}</div>`;
+        document.getElementById('tituloCartaz').textContent = 'Erro ao carregar data/acervo.json';
+        document.getElementById('subtituloCartaz').textContent = 'Verifique se o arquivo existe na pasta mapoteca/data/.';
       }
     }
 
-    init();
+    carregarFicha();
   </script>
 </body>
 </html>
