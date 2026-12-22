@@ -4,334 +4,507 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Acervo de Cartazes Políticos do Ceará (1945–1996)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" />
+  <!-- Tokens do Ponto (cores, tipografia, espaços, cantos), exportados do Figma -->
+  <link rel="stylesheet" href="css/ponto-tokens.css" />
   <style>
-    :root {
-      --bg: #f6f4ef;
-      --surface: #ffffff;
-      --text: #1c1b18;
-      --muted: #5e5a52;
-      --line: #ddd8ce;
-      --accent: #1f3a5f;
-      --accent-soft: #e8eef5;
-      --radius: 10px;
-    }
-
+    /* Layout do acervo segundo a tela "Acervo completo · Desktop 1440" do Figma.
+       Cantos: só retos (radius/none). Círculo só no ponto marcador. */
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-      padding: 2rem 1.25rem 1.5rem;
+      font-family: var(--font-family-primary), system-ui, sans-serif;
+      font-size: var(--font-size-body-base);
+      line-height: var(--font-line-height-body-base);
+      font-weight: var(--font-weight-regular);
+      background: var(--color-surface-subtle);
+      color: var(--color-text-primary);
     }
 
     .container {
+      width: 100%;
       max-width: 1200px;
       margin: 0 auto;
     }
 
-    .eyebrow {
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
+    /* Cabeçalho */
+    .cabecalho {
+      background: var(--color-surface-canvas);
+      border-bottom: 1px solid var(--color-border-hairline);
+      padding: var(--space-8) var(--space-6) var(--space-6);
+    }
+
+    .cabecalho .container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    .sobretitulo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin: 0;
+      font-size: var(--font-size-overline);
+      line-height: var(--font-line-height-overline);
+      letter-spacing: var(--font-letter-spacing-overline);
+      font-weight: var(--font-weight-medium);
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
+      color: var(--color-text-muted);
+    }
+
+    .ponto {
+      flex: none;
+      width: var(--divider-point-marker);
+      height: var(--divider-point-marker);
+      border-radius: var(--radius-full);
+      background: var(--color-marker-point);
     }
 
     h1 {
-      margin: 0 0 0.4rem;
-      font-size: clamp(1.5rem, 3vw, 2.15rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
       margin: 0;
-      color: var(--muted);
-      max-width: 68ch;
-      font-size: 0.96rem;
+      font-size: var(--font-size-h2);
+      line-height: var(--font-line-height-h2);
+      letter-spacing: var(--font-letter-spacing-h2);
+      font-weight: var(--font-weight-semibold);
     }
 
-    .filters {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1rem;
-      margin: 1.5rem 0;
-      display: grid;
-      grid-template-columns: 2fr repeat(4, 1fr);
-      gap: 0.75rem;
-      align-items: end;
+    .subtitulo {
+      margin: 0;
+      max-width: 640px;
+      color: var(--color-text-secondary);
+    }
+
+    .subtitulo > span { display: block; }
+
+    /* Conteúdo */
+    main {
+      padding: var(--space-6) var(--space-6) var(--space-8);
+    }
+
+    .rotulo {
+      display: block;
+      margin-bottom: var(--space-1);
+      font-size: var(--font-size-navigation);
+      line-height: var(--font-line-height-navigation);
+      letter-spacing: var(--font-letter-spacing-navigation);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+    }
+
+    /* Filtros */
+    .filtros {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-3);
+      padding: var(--space-4);
+      background: var(--color-surface-canvas);
+      border: 1px solid var(--color-border-hairline);
+      border-radius: var(--radius-none);
+    }
+
+    .campo { flex: 1 1 0; min-width: 0; }
+    .campo-busca { flex-grow: 2; }
+    .campo[hidden] { display: none; }
+
+    .campo input,
+    .campo select {
+      display: block;
+      width: 100%;
+      height: calc(var(--font-line-height-body-base) + 2px);
+      margin: 0;
+      padding: 0 var(--space-3);
+      font: inherit;
+      color: var(--color-text-primary);
+      background-color: var(--color-surface-canvas);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-none);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .campo input::placeholder { color: var(--color-text-muted); opacity: 1; }
+
+    .campo select {
+      padding-right: calc(var(--space-3) + 12px + var(--space-2));
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6' fill='none'%3E%3Cpath d='M.5.5 6 5.5 11.5.5' stroke='%23555452' stroke-width='1.2'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right var(--space-3) center;
+      background-size: 12px 6px;
+      cursor: pointer;
+    }
+
+    /* Enquanto nada é escolhido, o valor fica com a cor de dica, como no Figma */
+    .campo select.vazio { color: var(--color-text-muted); }
+    .campo select option { color: var(--color-text-primary); }
+
+    .campo input:focus-visible,
+    .campo select:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 0;
     }
 
     @media (max-width: 960px) {
-      .filters { grid-template-columns: repeat(2, 1fr); }
+      .filtros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .campo-busca { grid-column: 1 / -1; }
     }
     @media (max-width: 560px) {
-      .filters { grid-template-columns: 1fr; }
+      .filtros { grid-template-columns: minmax(0, 1fr); }
     }
 
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 0.3rem;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      padding: 0.55rem 0.65rem;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      font-size: 0.92rem;
-      background: #fff;
-      color: var(--text);
-    }
-
-    .toolbar {
+    /* Barra de resultados */
+    .barra {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
-      color: var(--muted);
+      gap: var(--space-3) var(--space-inline-loose);
+      margin: var(--space-4) 0;
     }
 
-    .toolbar-actions {
+    .contador {
+      margin: 0;
+      font-size: var(--font-size-body-small);
+      line-height: var(--font-line-height-body-small);
+      color: var(--color-text-secondary);
+    }
+
+    .acoes {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 1rem;
+      gap: var(--space-3) var(--space-inline-loose);
     }
 
-    .checkbox-label {
+    .checkbox {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: var(--space-2);
       cursor: pointer;
-      color: var(--text);
-      font-size: 0.88rem;
+      color: var(--color-text-primary);
     }
 
-    .btn-clear {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      padding: 0.38rem 0.75rem;
-      border-radius: 6px;
+    .checkbox input {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      background: var(--color-surface-canvas);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-none);
+      appearance: none;
+      -webkit-appearance: none;
       cursor: pointer;
-      font-size: 0.85rem;
-    }
-    .btn-clear:hover { background: var(--accent-soft); border-color: var(--accent); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 1.1rem;
-      padding-bottom: 3rem;
     }
 
+    .checkbox input:checked {
+      background: var(--color-primary-default) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10' fill='none'%3E%3Cpath d='M1 5.2 4.2 8.4 11 1.6' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center / 12px 10px no-repeat;
+      border-color: var(--color-primary-default);
+    }
+
+    .checkbox input:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+    }
+
+    .botao {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      height: 36px;
+      padding: var(--space-2) var(--space-3);
+      font: inherit;
+      font-size: var(--font-size-button);
+      line-height: var(--font-line-height-button);
+      letter-spacing: var(--font-letter-spacing-button);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-neutral-text-on-neutral);
+      background: var(--color-neutral-default);
+      border: 1px solid var(--color-neutral-border);
+      border-radius: var(--radius-none);
+      cursor: pointer;
+    }
+
+    .botao:hover { background: var(--color-neutral-hover); border-color: var(--color-neutral-border-hover); }
+    .botao:active { background: var(--color-neutral-active); }
+    .botao:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 2px var(--color-surface-canvas);
+    }
+
+    /* Galeria em colunas (mural), menor coluna primeiro */
+    .galeria {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+
+    .coluna {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    /* Cartaz / Card */
     .card {
       display: flex;
       flex-direction: column;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      text-decoration: none;
+      background: var(--color-surface-canvas);
+      border: 1px solid var(--color-border-hairline);
+      border-radius: var(--radius-none);
       color: inherit;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      text-decoration: none;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    .card:hover { border-color: var(--color-border-default); }
+    .card:focus-visible {
+      outline: 2px solid var(--color-focus-ring);
+      outline-offset: 2px;
     }
 
-    .thumb-wrap {
-      aspect-ratio: 3 / 4;
-      background: #eae6de;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+    /* Formatos pela proporção do cartaz (altura ÷ largura):
+       Vertical ≥ 1,4 (286×436) · Médio 1,0 a 1,4 (286×358) · Horizontal < 1,0 (286×190) */
+    .imagem {
       position: relative;
+      overflow: hidden;
+      background: var(--color-surface-elevated);
+      aspect-ratio: 286 / 436;
     }
+    .card.medio .imagem { aspect-ratio: 286 / 358; }
+    .card.horizontal .imagem { aspect-ratio: 286 / 190; }
 
-    .thumb-wrap img {
+    .imagem img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain; /* modo Fit: nada é cortado */
       display: block;
     }
 
-    .badge-id {
-      position: absolute;
-      top: 0.5rem;
-      left: 0.5rem;
-      background: rgba(28, 27, 24, 0.82);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 0.18rem 0.45rem;
-      border-radius: 4px;
+    .selo {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-2);
+      font-size: var(--font-size-caption);
+      line-height: var(--font-line-height-caption);
+      letter-spacing: var(--font-letter-spacing-caption);
+      font-weight: var(--font-weight-medium);
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--color-text-secondary);
+      background: var(--color-surface-elevated);
+      border-radius: var(--radius-none);
     }
 
-    .badge-full {
-      position: absolute;
-      top: 0.5rem;
-      right: 0.5rem;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.18rem 0.45rem;
-      border-radius: 4px;
+    .imagem .selo { position: absolute; top: var(--space-2); z-index: 1; }
+    .selo-numero { left: var(--space-2); }
+    .selo-analise {
+      right: 6px;
+      color: var(--brand-red-text);
+      background: var(--color-primary-subtle-bg);
     }
 
-    .card-body {
-      padding: 0.8rem 0.9rem 0.9rem;
+    .conteudo {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
-      flex: 1;
+      gap: var(--space-stack-label-to-content);
+      padding: var(--space-3) var(--space-4) var(--space-4);
     }
 
-    .card-title {
+    .card-titulo {
       margin: 0;
-      font-size: 0.96rem;
-      font-weight: 700;
-      line-height: 1.25;
+      font-size: var(--font-size-h6);
+      line-height: var(--font-line-height-h6);
+      letter-spacing: var(--font-letter-spacing-h6);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
     }
 
     .card-meta {
-      font-size: 0.83rem;
-      color: var(--muted);
+      margin: 0;
+      font-size: var(--font-size-body-small);
+      line-height: var(--font-line-height-body-small);
+      color: var(--color-text-secondary);
     }
 
     .tags {
-      margin-top: auto;
-      padding-top: 0.5rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.35rem;
+      gap: var(--space-1);
+      padding-top: var(--space-2);
     }
 
-    .tag {
-      font-size: 0.72rem;
-      padding: 0.15rem 0.45rem;
-      border-radius: 999px;
-      background: var(--bg);
-      color: var(--muted);
-      border: 1px solid var(--line);
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
+    .vazio-acervo {
+      flex: 1;
+      padding: var(--space-12) var(--space-4);
       text-align: center;
-      padding: 3rem 1rem;
-      background: var(--surface);
-      border: 1px dashed var(--line);
-      border-radius: var(--radius);
-      color: var(--muted);
+      color: var(--color-text-muted);
+      background: var(--color-surface-canvas);
+      border: 1px solid var(--color-border-hairline);
     }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 1.5rem 1.25rem;
+    /* Exposições (aparece só quando há exposição publicada) */
+    .expos { margin-bottom: var(--space-6); }
+
+    .expos h2 {
+      margin: 0 0 var(--space-stack-heading-to-content);
+      font-size: var(--font-size-h4);
+      line-height: var(--font-line-height-h4);
+      letter-spacing: var(--font-letter-spacing-h4);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .expos-lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: var(--space-4);
+    }
+
+    .expo-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--color-surface-canvas);
+      border: 1px solid var(--color-border-hairline);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .expo-card:hover { border-color: var(--color-border-default); }
+    .expo-card:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+
+    .expo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--color-surface-elevated);
+    }
+
+    .expo-card span {
+      padding: var(--space-3) var(--space-4) var(--space-4);
+      font-size: var(--font-size-h6);
+      line-height: var(--font-line-height-h6);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    /* Rodapé */
+    .rodape {
+      border-top: 1px solid var(--color-border-hairline);
+      padding: var(--space-6);
       text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
+      font-size: var(--font-size-body-small);
+      line-height: var(--font-line-height-body-small);
+      color: var(--color-text-muted);
+    }
+
+    .rodape code { font: inherit; }
+
+    @media (max-width: 600px) {
+      .cabecalho { padding: var(--space-6) var(--space-4) var(--space-4); }
+      main { padding: var(--space-4) var(--space-4) var(--space-6); }
+      h1 {
+        font-size: var(--font-size-h3);
+        line-height: var(--font-line-height-h3);
+        letter-spacing: var(--font-letter-spacing-h3);
+      }
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="cabecalho">
     <div class="container">
-      <div class="eyebrow">Pesquisa de Mestrado · Design da Informação (UFPE)</div>
+      <p class="sobretitulo"><span class="ponto" aria-hidden="true"></span>Pesquisa de Mestrado · Design da Informação (UFPE)</p>
       <h1 id="project-title">Acervo de Cartazes Políticos do Ceará (1945–1996)</h1>
-      <p class="subtitle">
-        Catálogo digital e análise visual de impressos eleitorais cearenses. Pesquisadora:
-        <span id="researcher-name">Maria Aurileide Ferreira Alves</span>.
+      <p class="subtitulo">
+        <span>Catálogo digital e análise visual de impressos eleitorais cearenses.</span>
+        <span>Pesquisadora: <span id="researcher-name">Maria Aurileide Ferreira Alves</span>.</span>
       </p>
     </div>
   </header>
 
-  <main class="container" style="padding: 0 1.25rem;">
-    <section class="filters" aria-label="Filtros do acervo">
-      <div class="field">
-        <label for="f-search">Buscar (candidato, cidade ou partido)</label>
+  <main class="container">
+    <section class="expos" id="expos" aria-label="Exposições" hidden>
+      <h2>Exposições</h2>
+      <div class="expos-lista" id="expos-list"></div>
+    </section>
+
+    <section class="filtros" aria-label="Filtros do acervo">
+      <div class="campo campo-busca">
+        <label class="rotulo" for="f-search">Buscar (candidato, cidade ou partido)</label>
         <input id="f-search" type="search" placeholder="Ex.: Olavo, Fortaleza, PSDB..." />
       </div>
-      <div class="field">
-        <label for="f-decade">Década</label>
-        <select id="f-decade"><option value="">Todas</option></select>
+      <div class="campo">
+        <label class="rotulo" for="f-decade">Década</label>
+        <select id="f-decade" class="vazio"><option value="">Todas</option></select>
       </div>
-      <div class="field">
-        <label for="f-regime">Regime</label>
-        <select id="f-regime"><option value="">Todos</option></select>
+      <div class="campo">
+        <label class="rotulo" for="f-regime">Regime</label>
+        <select id="f-regime" class="vazio"><option value="">Todos</option></select>
       </div>
-      <div class="field">
-        <label for="f-cargo">Cargo</label>
-        <select id="f-cargo"><option value="">Todos</option></select>
+      <div class="campo">
+        <label class="rotulo" for="f-cargo">Cargo</label>
+        <select id="f-cargo" class="vazio"><option value="">Todos</option></select>
       </div>
-      <div class="field">
-        <label for="f-cidade">Cidade / Escopo</label>
-        <select id="f-cidade"><option value="">Todas</option></select>
+      <div class="campo">
+        <label class="rotulo" for="f-cidade">Cidade / Escopo</label>
+        <select id="f-cidade" class="vazio"><option value="">Todas</option></select>
+      </div>
+      <div class="campo" id="field-expo" hidden>
+        <label class="rotulo" for="f-expo">Exposição</label>
+        <select id="f-expo" class="vazio"><option value="">Todas</option></select>
       </div>
     </section>
 
-    <div class="toolbar">
-      <div id="result-count">Carregando acervo...</div>
-      <div class="toolbar-actions">
-        <label class="checkbox-label">
+    <div class="barra">
+      <p class="contador" id="result-count" aria-live="polite">Carregando acervo...</p>
+      <div class="acoes">
+        <label class="checkbox">
           <input type="checkbox" id="f-analyzed" />
           Apenas com análise complementar (Fichas 2–7)
         </label>
-        <button class="btn-clear" id="btn-clear" type="button">Limpar filtros</button>
+        <button class="botao" id="btn-clear" type="button">Limpar filtros</button>
       </div>
     </div>
 
-    <section class="grid" id="gallery" aria-live="polite"></section>
+    <section class="galeria" id="gallery" aria-label="Cartazes do acervo"></section>
   </main>
 
-  <footer>
-    <div class="container">
-      Acervo revitalizado em arquitetura estática · Dados estruturados em <code>/data/acervo.json</code>
-    </div>
+  <footer class="rodape">
+    Acervo revitalizado em arquitetura estática · Dados estruturados em <code>/data/acervo.json</code>
   </footer>
 
+  <script src="js/comum.js"></script>
   <script>
     const state = {
       cartazes: [],
+      tamanhos: {},
       search: "",
       decade: "",
       regime: "",
       cargo: "",
       cidade: "",
+      expo: "",
+      exposicoes: [],
       onlyAnalyzed: false,
     };
 
+    const esc = Mapoteca.escapar;
+    const LARGURA_COLUNA = 288;
+    const ESPACO = 16;
+    const MAX_COLUNAS = 4;
+
+    // Só conta como análise o grupo que tem algum campo preenchido.
     const hasExtraAnalysis = (c) =>
-      Boolean(
-        c.informacao ||
-        c.tipografia ||
-        c.ilustracoes ||
-        c.cor ||
-        c.categorizacao ||
-        c.design_informacao
-      );
+      [c.informacao, c.tipografia, c.ilustracoes, c.cor, c.categorizacao, c.design_informacao]
+        .some(Mapoteca.temValor);
 
     const getDecade = (ano) => (ano ? `${Math.floor(Number(ano) / 10) * 10}s` : "");
 
@@ -357,10 +530,27 @@
 
     function imageCandidates(c) {
       const base = [];
-      if (c.imagem) base.push(c.imagem);
+      if (c.imagem) base.push(Mapoteca.caminhoImagem(c.imagem));
       const idPad = String(c.id).padStart(2, "0");
       base.push(`img/${idPad}.jpg`);
       return base;
+    }
+
+    // Formato do card pela proporção da foto (altura ÷ largura).
+    function formatoPorProporcao(largura, altura) {
+      const p = altura / largura;
+      if (p >= 1.4) return "vertical";
+      if (p >= 1.0) return "medio";
+      return "horizontal";
+    }
+
+    // data/imagens.json guarda largura e altura das fotos do acervo, para montar
+    // as colunas antes de as fotos carregarem. Foto nova que não esteja lá começa
+    // como Vertical e é corrigida quando carrega.
+    function formatoDoCartaz(c) {
+      const nome = (imageCandidates(c)[0] || "").split("/").pop();
+      const t = state.tamanhos[nome];
+      return t ? formatoPorProporcao(t[0], t[1]) : "vertical";
     }
 
     function handleImgError(img) {
@@ -371,6 +561,73 @@
       } else {
         img.style.display = "none";
       }
+    }
+
+    function handleImgLoad(img) {
+      if (!img.naturalWidth) return;
+      const card = img.closest(".card");
+      const formato = formatoPorProporcao(img.naturalWidth, img.naturalHeight);
+      if (!card.classList.contains(formato)) {
+        card.classList.remove("vertical", "medio", "horizontal");
+        card.classList.add(formato);
+      }
+    }
+
+    function cardHtml(c) {
+      const f1 = c.identificacao || {};
+      const [primaryImg, fallbackImg] = imageCandidates(c);
+      const tags = [f1.regime, f1.partido, f1.cidade].filter(Boolean);
+      const meta = `${f1.ano || "Ano n/i"}${f1.cargo ? ` · ${f1.cargo}` : ""}`;
+      return `
+        <a class="card ${formatoDoCartaz(c)}" href="ficha.html?id=${encodeURIComponent(c.id)}">
+          <div class="imagem">
+            <span class="selo selo-numero">#${esc(String(c.id).padStart(2, "0"))}</span>
+            ${hasExtraAnalysis(c) ? `<span class="selo selo-analise">Análise</span>` : ""}
+            <img
+              src="${esc(primaryImg || "")}"
+              data-fallback="${esc(fallbackImg || "")}"
+              alt="Cartaz de ${esc(f1.candidato || "Candidato não identificado")} (${esc(f1.ano || "s/d")})"
+              loading="lazy"
+              onload="handleImgLoad(this)"
+              onerror="handleImgError(this)"
+            />
+          </div>
+          <div class="conteudo">
+            <h2 class="card-titulo">${esc(f1.candidato || "Sem identificação")}</h2>
+            <p class="card-meta">${esc(meta)}</p>
+            ${tags.length ? `<div class="tags">${tags.map((t) => `<span class="selo">${esc(t)}</span>`).join("")}</div>` : ""}
+          </div>
+        </a>
+      `;
+    }
+
+    // Quantas colunas de 288 px cabem na largura da galeria (até 4).
+    function numeroDeColunas() {
+      const largura = document.getElementById("gallery").clientWidth;
+      return Math.max(1, Math.min(MAX_COLUNAS, Math.floor((largura + ESPACO) / (LARGURA_COLUNA + ESPACO))));
+    }
+
+    let cardsAtuais = [];
+    let colunasAtuais = 0;
+
+    // Mural: cada card vai para a coluna mais baixa no momento, na ordem do acervo.
+    function distribuir() {
+      const gallery = document.getElementById("gallery");
+      const n = numeroDeColunas();
+      colunasAtuais = n;
+      const colunas = Array.from({ length: n }, () => {
+        const col = document.createElement("div");
+        col.className = "coluna";
+        return col;
+      });
+      gallery.replaceChildren(...colunas);
+      cardsAtuais.forEach((card) => {
+        let menor = colunas[0];
+        for (const col of colunas) {
+          if (col.offsetHeight < menor.offsetHeight) menor = col;
+        }
+        menor.appendChild(card);
+      });
     }
 
     function render() {
@@ -385,6 +642,7 @@
         if (state.regime && (f1.regime || "") !== state.regime) return false;
         if (state.cargo && (f1.cargo || "") !== state.cargo) return false;
         if (state.cidade && (f1.cidade || "") !== state.cidade) return false;
+        if (state.expo && !Mapoteca.exposicoesDoCartaz(c).includes(state.expo)) return false;
 
         if (q) {
           const haystack = normalize(
@@ -398,104 +656,120 @@
       count.textContent = `${filtered.length} de ${state.cartazes.length} cartazes exibidos`;
 
       if (!filtered.length) {
-        gallery.innerHTML = `<div class="empty-state">Nenhum cartaz encontrado com os filtros atuais.</div>`;
+        cardsAtuais = [];
+        gallery.innerHTML = `<div class="vazio-acervo">Nenhum cartaz encontrado com os filtros atuais.</div>`;
         return;
       }
 
-      gallery.innerHTML = filtered
-        .map((c) => {
-          const f1 = c.identificacao || {};
-          const [primaryImg, fallbackImg] = imageCandidates(c);
-          const analyzed = hasExtraAnalysis(c);
-          return `
-            <a class="card" href="ficha.html?id=${c.id}">
-              <div class="thumb-wrap">
-                <span class="badge-id">#${String(c.id).padStart(2, "0")}</span>
-                ${analyzed ? `<span class="badge-full">Análise</span>` : ""}
-                <img
-                  src="${primaryImg || ""}"
-                  data-fallback="${fallbackImg || ""}"
-                  alt="Cartaz de ${f1.candidato || "Candidato não identificado"} (${f1.ano || "s/d"})"
-                  loading="lazy"
-                  onerror="handleImgError(this)"
-                />
-              </div>
-              <div class="card-body">
-                <h2 class="card-title">${f1.candidato || "Sem identificação"}</h2>
-                <div class="card-meta">
-                  ${f1.ano || "Ano n/i"}${f1.cargo ? ` · ${f1.cargo}` : ""}
-                </div>
-                <div class="tags">
-                  ${f1.regime ? `<span class="tag">${f1.regime}</span>` : ""}
-                  ${f1.partido ? `<span class="tag">${f1.partido}</span>` : ""}
-                  ${f1.cidade ? `<span class="tag">${f1.cidade}</span>` : ""}
-                </div>
-              </div>
-            </a>
-          `;
-        })
+      const molde = document.createElement("template");
+      molde.innerHTML = filtered.map(cardHtml).join("");
+      cardsAtuais = [...molde.content.querySelectorAll(".card")];
+      distribuir();
+    }
+
+    async function renderExposicoes() {
+      state.exposicoes = await Mapoteca.carregarExposicoes();
+      if (!state.exposicoes.length) return;
+
+      document.getElementById("expos-list").innerHTML = state.exposicoes
+        .map((e) => `
+          <a class="expo-card" href="exposicao.html?id=${encodeURIComponent(e.id)}">
+            ${e.capa ? `<img src="${esc(Mapoteca.caminhoImagem(e.capa))}" alt="" loading="lazy" />` : ""}
+            <span>${esc(e.titulo || e.id)}</span>
+          </a>
+        `)
         .join("");
+      document.getElementById("expos").hidden = false;
+
+      const select = document.getElementById("f-expo");
+      state.exposicoes.forEach((e) => {
+        const opt = document.createElement("option");
+        opt.value = e.id;
+        opt.textContent = e.titulo || e.id;
+        select.appendChild(opt);
+      });
+      document.getElementById("field-expo").hidden = false;
+    }
+
+    async function carregarTamanhos() {
+      try {
+        const res = await fetch("data/imagens.json");
+        if (res.ok) state.tamanhos = await res.json();
+      } catch (err) {
+        state.tamanhos = {};
+      }
     }
 
     async function init() {
       try {
-        const res = await fetch("data/acervo.json");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-
-        state.cartazes = Array.isArray(data) ? data : (data.cartazes || []);
+        const [cartazes] = await Promise.all([Mapoteca.carregarAcervo(), carregarTamanhos()]);
+        state.cartazes = cartazes;
 
         populateSelect("f-decade", state.cartazes.map((c) => getDecade(c.identificacao?.ano)));
         populateSelect("f-regime", state.cartazes.map((c) => c.identificacao?.regime));
         populateSelect("f-cargo", state.cartazes.map((c) => c.identificacao?.cargo));
         populateSelect("f-cidade", state.cartazes.map((c) => c.identificacao?.cidade));
 
+        await renderExposicoes();
         render();
       } catch (err) {
         document.getElementById("gallery").innerHTML =
-          `<div class="empty-state">Erro ao carregar <code>data/acervo.json</code>: ${err.message}</div>`;
+          `<div class="vazio-acervo">Erro ao carregar <code>data/acervo.json</code>: ${esc(err.message)}</div>`;
         document.getElementById("result-count").textContent = "Falha ao carregar dados";
       }
     }
 
+    // Selects mostram "Todas/Todos" com a cor de dica enquanto nada é escolhido.
+    function marcarVazio(select) {
+      select.classList.toggle("vazio", !select.value);
+    }
+
+    const filtrosSelect = {
+      "f-decade": "decade",
+      "f-regime": "regime",
+      "f-cargo": "cargo",
+      "f-cidade": "cidade",
+      "f-expo": "expo",
+    };
+
+    Object.entries(filtrosSelect).forEach(([id, chave]) => {
+      document.getElementById(id).addEventListener("change", (e) => {
+        state[chave] = e.target.value;
+        marcarVazio(e.target);
+        render();
+      });
+    });
+
     document.getElementById("f-search").addEventListener("input", (e) => {
       state.search = e.target.value;
-      render();
-    });
-    document.getElementById("f-decade").addEventListener("change", (e) => {
-      state.decade = e.target.value;
-      render();
-    });
-    document.getElementById("f-regime").addEventListener("change", (e) => {
-      state.regime = e.target.value;
-      render();
-    });
-    document.getElementById("f-cargo").addEventListener("change", (e) => {
-      state.cargo = e.target.value;
-      render();
-    });
-    document.getElementById("f-cidade").addEventListener("change", (e) => {
-      state.cidade = e.target.value;
       render();
     });
     document.getElementById("f-analyzed").addEventListener("change", (e) => {
       state.onlyAnalyzed = e.target.checked;
       render();
     });
+
     document.getElementById("btn-clear").addEventListener("click", () => {
       state.search = "";
-      state.decade = "";
-      state.regime = "";
-      state.cargo = "";
-      state.cidade = "";
       state.onlyAnalyzed = false;
       document.getElementById("f-search").value = "";
-      document.getElementById("f-decade").value = "";
-      document.getElementById("f-regime").value = "";
-      document.getElementById("f-cargo").value = "";
-      document.getElementById("f-cidade").value = "";
       document.getElementById("f-analyzed").checked = false;
+      Object.entries(filtrosSelect).forEach(([id, chave]) => {
+        state[chave] = "";
+        const el = document.getElementById(id);
+        el.value = "";
+        marcarVazio(el);
+      });
       render();
+    });
+
+    // Refaz as colunas só quando muda a quantidade que cabe na tela.
+    let esperaResize;
+    window.addEventListener("resize", () => {
+      clearTimeout(esperaResize);
+      esperaResize = setTimeout(() => {
+        if (cardsAtuais.length && numeroDeColunas() !== colunasAtuais) distribuir();
+      }, 150);
     });
 
     init();

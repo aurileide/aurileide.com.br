@@ -1,0 +1,454 @@
+/*
+ * Ponto Design System — tokens em CSS
+ * Exportado do arquivo Ponto no Figma em 20 dez 2026. Mesmo conteúdo de tokens.json.
+ * Nomes: os mesmos do "Code syntax > Web" das variáveis no Figma.
+ * Aliases: semânticos apontam para primitivos com var().
+ *
+ * Modos da coleção Typography (Desktop, Mobile, Print):
+ *   - Desktop é o padrão, em :root.
+ *   - Mobile: aplique data-ponto-mode="mobile" num elemento (ou copie o bloco para um @media quando o breakpoint estiver definido).
+ *   - Print: data-ponto-mode="print" ou automaticamente em @media print.
+ * Estilos de texto: as propriedades --text-* ficam em ":root, [data-ponto-mode]" para que os estilos Desktop/*
+ * recalculem dentro de um modo. Mobile/* e Print/* têm valores fixos, como no Figma.
+ * Uso: font: var(--text-desktop-heading-h1-font); letter-spacing: var(--text-desktop-heading-h1-letter-spacing);
+ */
+
+:root {
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-none: 0px;
+  --radius-xs: 0px; /* descontinuado: use --radius-none */
+  --radius-sm: 0px; /* descontinuado: use --radius-none */
+  --radius-full: 999px;
+  --border-width-hairline: 1px; /* Impresso: 0.5pt */
+  --radius-md: 0px; /* descontinuado: use --radius-none */
+  --radius-lg: 0px; /* descontinuado: use --radius-none */
+  --radius-xl: 0px; /* descontinuado: use --radius-none */
+  --space-inline-tight: var(--space-1);
+  --space-inline-default: var(--space-2);
+  --space-inline-loose: var(--space-4);
+  --space-inset-compact: var(--space-2);
+  --space-inset-default: var(--space-4);
+  --space-inset-roomy: var(--space-6);
+  --space-stack-label-to-content: var(--space-1);
+  --space-stack-heading-to-content: var(--space-3);
+  --space-stack-related: var(--space-4);
+  --space-stack-block: var(--space-8);
+  --space-stack-section: var(--space-16);
+  --space-stack-chapter: var(--space-32);
+  --space-layout-margin-mobile: var(--space-4);
+  --space-layout-margin-tablet: var(--space-8);
+  --space-layout-margin-desktop: var(--space-16);
+  --space-layout-gutter-mobile: var(--space-4);
+  --space-layout-gutter-desktop: var(--space-6);
+  --divider-zone-rule: var(--border-width-hairline); /* Largura total. Cabeçalho/corpo, seções editoriais */
+  --divider-local-note: var(--border-width-hairline); /* Parcial: 1–2 colunas. Legendas, metadados, notas */
+  --divider-point-marker: var(--space-2); /* Círculo 8px, radius/full */
+  --color-base-white: #ffffff; /* Branco: papel/canvas e texto sobre cores sólidas */
+  --color-brand-red-50: #fef3f1;
+  --color-brand-red-300: #ff927b;
+  --color-brand-red-500: #c24229; /* Base da primária #C24229 */
+  --color-brand-red-600: #aa2d14;
+  --color-brand-red-700: #901a00;
+  --color-brand-charcoal-50: #f6f6f5;
+  --color-brand-charcoal-100: #efefed;
+  --color-brand-charcoal-200: #d8d7d3;
+  --color-brand-charcoal-300: #b3b2ae;
+  --color-brand-charcoal-500: #6b6a67;
+  --color-brand-charcoal-950: #11100f;
+  --color-primary-default: var(--brand-red);
+  --color-primary-hover: var(--brand-red-hover);
+  --color-primary-active: var(--color-brand-red-700);
+  --color-primary-subtle-bg: var(--brand-red-subtle);
+  --color-primary-border: var(--brand-red-border);
+  --color-primary-text-on-primary: var(--color-base-white);
+  --color-secondary-default: var(--color-brand-charcoal-900);
+  --color-secondary-hover: var(--color-brand-charcoal-800);
+  --color-secondary-active: var(--color-brand-charcoal-950);
+  --color-secondary-subtle-bg: var(--color-brand-charcoal-50);
+  --color-secondary-border: var(--color-brand-charcoal-300);
+  --color-secondary-text-on-secondary: var(--color-base-white);
+  --color-surface-canvas: var(--color-base-white);
+  --color-surface-subtle: var(--color-brand-charcoal-50);
+  --color-surface-elevated: var(--color-brand-charcoal-100);
+  --color-surface-inverse: var(--color-brand-charcoal-900);
+  --color-text-primary: var(--color-brand-charcoal-900);
+  --color-text-secondary: var(--color-brand-charcoal-600);
+  --color-text-muted: var(--color-brand-charcoal-500);
+  --color-text-inverse: var(--color-base-white);
+  --color-border-hairline: var(--color-brand-charcoal-200); /* Só divisores (não informativos) */
+  --color-border-default: var(--color-brand-charcoal-400); /* Contorno de controles: 3.28:1 sobre branco */
+  --color-border-strong: var(--color-brand-charcoal-900);
+  --color-feedback-success-bg: #e5ffe8; /* Cor de suporte #E5FFE8. */
+  --color-feedback-success-border: #70db88; /* Cor de suporte #70DB88. */
+  --color-feedback-success-text: #006e2d; /* Cor de suporte #006E2D. */
+  --color-feedback-success-icon-solid: #02883a; /* Ícone ou fundo sólido; texto base/white sobre ele passa 4.5:1 Cor de suporte #02883A. */
+  --color-feedback-warning-bg: #fef5ef; /* Cor de suporte #FEF5EF. */
+  --color-feedback-warning-border: #feb378; /* Cor de suporte #FEB378. */
+  --color-feedback-warning-text: #914e03; /* Cor de suporte #914E03. */
+  --color-feedback-warning-icon-solid: #914e03; /* Ícone ou fundo sólido; texto base/white sobre ele passa 4.5:1 Cor de suporte #914E03. */
+  --color-feedback-danger-bg: #fef3f3; /* Cor de suporte #FEF3F3. */
+  --color-feedback-danger-border: #ff0000; /* Contorno de erro (#FF0000). Contra o branco: 4,0:1; contra feedback/danger/bg: 3,7:1. Passa 3:1 para contorno de controle. */
+  --color-feedback-danger-text: #cc0000; /* Texto de erro (#CC0000). Sobre branco: 5,89:1; sobre feedback/danger/bg: 5,42:1; sobre surface/elevated: 5,11:1. */
+  --color-feedback-danger-icon-solid: #ff0000; /* Ícone ou forma sólida de erro (#FF0000). Branco sobre ele: 4,0:1, abaixo de 4,5:1, então não serve para texto normal; serve para ícone e texto grande (3:1). Para fundo com texto branco, use feedback/danger/fill (#CC0000, 5,89:1). */
+  --color-feedback-info-bg: #f2f6fe; /* Cor de suporte #F2F6FE. */
+  --color-feedback-info-border: #8db6fe; /* Cor de suporte #8DB6FE. */
+  --color-feedback-info-text: var(--color-brand-blue-700); /* Cor de suporte #0142B4. */
+  --color-feedback-info-icon-solid: var(--color-brand-blue-600); /* Ícone ou fundo sólido; texto base/white sobre ele passa 4.5:1 Cor de suporte #0052DB. */
+  --color-feedback-processing-bg: #f5f5fe; /* Cor de suporte #F5F5FE. */
+  --color-feedback-processing-border: #aca5ff; /* Cor de suporte #ACA5FF. */
+  --color-feedback-processing-text: #4c1fb5; /* Cor de suporte #4C1FB5. */
+  --color-feedback-processing-icon-solid: #5c35cf; /* Ícone ou fundo sólido; texto base/white sobre ele passa 4.5:1 Cor de suporte #5C35CF. */
+  --color-focus-ring: #0c65ff; /* Cor de suporte #0C65FF. */
+  --color-marker-point: var(--brand-red); /* Ponto marcador 8px (Kandinsky) */
+  --brand-red: var(--color-brand-red-500); /* Cor base da marca #C24229. Texto branco sobre ela: 5.12:1. Como texto: 5.12:1 no branco, 4.73:1 em surface/subtle. Em surface/elevated use brand/red-text. */
+  --brand-red-hover: var(--color-brand-red-600); /* Hover e estado ativo (#AA2D14). Branco sobre ela: 6.79:1. */
+  --brand-red-subtle: var(--color-brand-red-50); /* Fundo de destaque claro (#FEF3F1). */
+  --brand-red-border: var(--color-brand-red-300); /* Contorno de destaque (#FF927B). Decorativo: 2.18:1. */
+  --brand-red-text: var(--color-brand-red-600); /* Texto/link vermelho em qualquer fundo claro: 6.79:1 no branco, 6.28:1 em surface/subtle, 5.89:1 em surface/elevated, 6.24:1 em brand/red-subtle. */
+  --color-brand-charcoal-400: #8f8e8a;
+  --color-brand-charcoal-600: #555452;
+  --color-brand-charcoal-800: #323131;
+  --color-brand-charcoal-900: #222122; /* Base da secundária #222122 (tinta) */
+  --color-neutral-default: var(--color-brand-charcoal-100);
+  --color-neutral-hover: var(--color-brand-charcoal-200);
+  --color-neutral-active: var(--color-brand-charcoal-300);
+  --color-neutral-border: var(--color-brand-charcoal-300);
+  --color-neutral-border-hover: var(--color-brand-charcoal-400);
+  --color-neutral-text-on-neutral: var(--color-brand-charcoal-900);
+  --color-feedback-danger-fill: #cc0000; /* Fundo do botão de perigo. Texto branco sobre ele: 5,9:1. */
+  --color-feedback-danger-fill-hover: #a30000; /* Fundo do botão de perigo no hover. */
+  --color-brand-yellow-50: #fff4cc; /* Fundo claro do amarelo de apoio. */
+  --color-brand-yellow-500: #ffd100; /* Amarelo puro do Ponto. Não usar como texto ou ícone sobre branco (1,46:1). */
+  --color-brand-blue-600: #0052db; /* Azul do Ponto. Base da cor de informação e do azul de apoio. */
+  --color-brand-blue-700: #0142b4; /* Azul escuro do Ponto. Texto sobre branco: 8,6:1. */
+  --color-support-yellow-default: var(--color-brand-yellow-500); /* Amarelo de apoio para fundos, formas e marcadores, sempre com texto escuro. */
+  --color-support-yellow-subtle-bg: var(--color-brand-yellow-50); /* Fundo suave do amarelo de apoio. */
+  --color-support-blue-default: var(--color-brand-blue-600); /* Azul de apoio da marca, para formas e detalhes. Não usar perto de mensagens, para não ser lido como informação. */
+  --color-support-blue-text: var(--color-brand-blue-700); /* Texto no azul de apoio. */
+  --font-family-primary: "Plus Jakarta Sans"; /* Única família do sistema */
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --elevation-low: 0px 1px 2px 0px rgb(17 16 15 / 0.06), 0px 4px 12px 0px rgb(17 16 15 / 0.08); /* Tooltip, toast, menus. */
+  --elevation-high: 0px 4px 12px 0px rgb(17 16 15 / 0.08), 0px 16px 48px 0px rgb(17 16 15 / 0.16); /* Modal e drawer. */
+}
+
+/* Typography — modo Desktop (padrão) */
+:root {
+  --font-size-display: 72px;
+  --font-line-height-display: 76px;
+  --font-letter-spacing-display: -2.16px; /* Em px (tracking % × tamanho) */
+  --font-size-h1: 56px;
+  --font-line-height-h1: 62px;
+  --font-letter-spacing-h1: -1.4px; /* Em px (tracking % × tamanho) */
+  --font-size-h2: 40px;
+  --font-line-height-h2: 46px;
+  --font-letter-spacing-h2: -0.8px; /* Em px (tracking % × tamanho) */
+  --font-size-h3: 28px;
+  --font-line-height-h3: 34px;
+  --font-letter-spacing-h3: -0.42px; /* Em px (tracking % × tamanho) */
+  --font-size-h4: 20px;
+  --font-line-height-h4: 26px;
+  --font-letter-spacing-h4: -0.2px; /* Em px (tracking % × tamanho) */
+  --font-size-body-large: 20px;
+  --font-line-height-body-large: 30px;
+  --font-letter-spacing-body-large: 0px; /* Em px (tracking % × tamanho) */
+  --font-size-body-base: 16px;
+  --font-line-height-body-base: 26px;
+  --font-letter-spacing-body-base: 0px; /* Em px (tracking % × tamanho) */
+  --font-size-body-small: 14px;
+  --font-line-height-body-small: 21px;
+  --font-letter-spacing-body-small: 0px; /* Em px (tracking % × tamanho) */
+  --font-size-quote: 28px;
+  --font-line-height-quote: 38px;
+  --font-letter-spacing-quote: -0.28px; /* Em px (tracking % × tamanho) */
+  --font-size-button: 15px;
+  --font-line-height-button: 20px;
+  --font-letter-spacing-button: 0.15px; /* Em px (tracking % × tamanho) */
+  --font-size-navigation: 15px;
+  --font-line-height-navigation: 20px;
+  --font-letter-spacing-navigation: 0px; /* Em px (tracking % × tamanho) */
+  --font-size-overline: 12px;
+  --font-line-height-overline: 16px;
+  --font-letter-spacing-overline: 0.96px; /* Em px (tracking % × tamanho) */
+  --font-size-caption: 12px;
+  --font-line-height-caption: 16px;
+  --font-letter-spacing-caption: 0.6px; /* Em px (tracking % × tamanho) */
+  --font-size-micro: 11px;
+  --font-line-height-micro: 14px;
+  --font-letter-spacing-micro: 0.66px; /* Em px (tracking % × tamanho) */
+  --font-size-h5: 18px;
+  --font-line-height-h5: 24px;
+  --font-letter-spacing-h5: -0.09px; /* Em px (tracking % × tamanho) */
+  --font-size-h6: 16px;
+  --font-line-height-h6: 22px;
+  --font-letter-spacing-h6: 0px; /* Em px (tracking % × tamanho) */
+}
+
+/* Typography — modo Mobile */
+[data-ponto-mode="mobile"] {
+  --font-size-display: 44px;
+  --font-line-height-display: 48px;
+  --font-letter-spacing-display: -1.32px;
+  --font-size-h1: 36px;
+  --font-line-height-h1: 40px;
+  --font-letter-spacing-h1: -0.9px;
+  --font-size-h2: 28px;
+  --font-line-height-h2: 34px;
+  --font-letter-spacing-h2: -0.56px;
+  --font-size-h3: 22px;
+  --font-line-height-h3: 28px;
+  --font-letter-spacing-h3: -0.33px;
+  --font-size-h4: 18px;
+  --font-line-height-h4: 24px;
+  --font-letter-spacing-h4: -0.18px;
+  --font-size-body-large: 18px;
+  --font-line-height-body-large: 27px;
+  --font-letter-spacing-body-large: 0px;
+  --font-size-body-base: 16px;
+  --font-line-height-body-base: 25px;
+  --font-letter-spacing-body-base: 0px;
+  --font-size-body-small: 14px;
+  --font-line-height-body-small: 21px;
+  --font-letter-spacing-body-small: 0px;
+  --font-size-quote: 22px;
+  --font-line-height-quote: 30px;
+  --font-letter-spacing-quote: -0.22px;
+  --font-size-button: 15px;
+  --font-line-height-button: 20px;
+  --font-letter-spacing-button: 0.15px;
+  --font-size-navigation: 15px;
+  --font-line-height-navigation: 20px;
+  --font-letter-spacing-navigation: 0px;
+  --font-size-overline: 12px;
+  --font-line-height-overline: 16px;
+  --font-letter-spacing-overline: 0.96px;
+  --font-size-caption: 12px;
+  --font-line-height-caption: 16px;
+  --font-letter-spacing-caption: 0.6px;
+  --font-size-micro: 11px;
+  --font-line-height-micro: 14px;
+  --font-letter-spacing-micro: 0.66px;
+  --font-size-h5: 16px;
+  --font-line-height-h5: 22px;
+  --font-letter-spacing-h5: -0.08px;
+  --font-size-h6: 14px;
+  --font-line-height-h6: 20px;
+  --font-letter-spacing-h6: 0px;
+}
+
+/* Typography — modo Print */
+[data-ponto-mode="print"] {
+  --font-size-display: 48px;
+  --font-line-height-display: 50px;
+  --font-letter-spacing-display: -1.44px;
+  --font-size-h1: 28px;
+  --font-line-height-h1: 32px;
+  --font-letter-spacing-h1: -0.7px;
+  --font-size-h2: 18px;
+  --font-line-height-h2: 22px;
+  --font-letter-spacing-h2: -0.36px;
+  --font-size-h3: 13px;
+  --font-line-height-h3: 17px;
+  --font-letter-spacing-h3: -0.13px;
+  --font-size-h4: 11.5px;
+  --font-line-height-h4: 15px;
+  --font-letter-spacing-h4: -0.058px;
+  --font-size-body-large: 12px;
+  --font-line-height-body-large: 17px;
+  --font-letter-spacing-body-large: 0px;
+  --font-size-body-base: 10px;
+  --font-line-height-body-base: 14.5px;
+  --font-letter-spacing-body-base: 0px;
+  --font-size-body-small: 7.5px;
+  --font-line-height-body-small: 10px;
+  --font-letter-spacing-body-small: 0.225px;
+  --font-size-quote: 12px;
+  --font-line-height-quote: 17px;
+  --font-letter-spacing-quote: -0.12px;
+  --font-size-button: 15px;
+  --font-line-height-button: 20px;
+  --font-letter-spacing-button: 0.15px;
+  --font-size-navigation: 15px;
+  --font-line-height-navigation: 20px;
+  --font-letter-spacing-navigation: 0px;
+  --font-size-overline: 8px;
+  --font-line-height-overline: 11px;
+  --font-letter-spacing-overline: 0.64px;
+  --font-size-caption: 7.5px;
+  --font-line-height-caption: 10px;
+  --font-letter-spacing-caption: 0.225px;
+  --font-size-micro: 11px;
+  --font-line-height-micro: 14px;
+  --font-letter-spacing-micro: 0.66px;
+  --font-size-h5: 10.5px;
+  --font-line-height-h5: 14px;
+  --font-letter-spacing-h5: 0px;
+  --font-size-h6: 10px;
+  --font-line-height-h6: 13px;
+  --font-letter-spacing-h6: 0px;
+}
+
+@media print {
+  :root {
+    --font-size-display: 48px;
+    --font-line-height-display: 50px;
+    --font-letter-spacing-display: -1.44px;
+    --font-size-h1: 28px;
+    --font-line-height-h1: 32px;
+    --font-letter-spacing-h1: -0.7px;
+    --font-size-h2: 18px;
+    --font-line-height-h2: 22px;
+    --font-letter-spacing-h2: -0.36px;
+    --font-size-h3: 13px;
+    --font-line-height-h3: 17px;
+    --font-letter-spacing-h3: -0.13px;
+    --font-size-h4: 11.5px;
+    --font-line-height-h4: 15px;
+    --font-letter-spacing-h4: -0.058px;
+    --font-size-body-large: 12px;
+    --font-line-height-body-large: 17px;
+    --font-letter-spacing-body-large: 0px;
+    --font-size-body-base: 10px;
+    --font-line-height-body-base: 14.5px;
+    --font-letter-spacing-body-base: 0px;
+    --font-size-body-small: 7.5px;
+    --font-line-height-body-small: 10px;
+    --font-letter-spacing-body-small: 0.225px;
+    --font-size-quote: 12px;
+    --font-line-height-quote: 17px;
+    --font-letter-spacing-quote: -0.12px;
+    --font-size-button: 15px;
+    --font-line-height-button: 20px;
+    --font-letter-spacing-button: 0.15px;
+    --font-size-navigation: 15px;
+    --font-line-height-navigation: 20px;
+    --font-letter-spacing-navigation: 0px;
+    --font-size-overline: 8px;
+    --font-line-height-overline: 11px;
+    --font-letter-spacing-overline: 0.64px;
+    --font-size-caption: 7.5px;
+    --font-line-height-caption: 10px;
+    --font-letter-spacing-caption: 0.225px;
+    --font-size-micro: 11px;
+    --font-line-height-micro: 14px;
+    --font-letter-spacing-micro: 0.66px;
+    --font-size-h5: 10.5px;
+    --font-line-height-h5: 14px;
+    --font-letter-spacing-h5: 0px;
+    --font-size-h6: 10px;
+    --font-line-height-h6: 13px;
+    --font-letter-spacing-h6: 0px;
+  }
+}
+
+/* Estilos de texto (composições) */
+:root,
+[data-ponto-mode] {
+  --text-desktop-display-hero-font: var(--font-weight-bold) var(--font-size-display)/var(--font-line-height-display) var(--font-family-primary); /* Bold · 72/76px · tracking -3% */
+  --text-desktop-display-hero-letter-spacing: var(--font-letter-spacing-display);
+  --text-desktop-heading-h1-font: var(--font-weight-bold) var(--font-size-h1)/var(--font-line-height-h1) var(--font-family-primary); /* Bold · 56/62px · tracking -2.5% */
+  --text-desktop-heading-h1-letter-spacing: var(--font-letter-spacing-h1);
+  --text-desktop-heading-h2-font: var(--font-weight-semibold) var(--font-size-h2)/var(--font-line-height-h2) var(--font-family-primary); /* SemiBold · 40/46px · tracking -2% */
+  --text-desktop-heading-h2-letter-spacing: var(--font-letter-spacing-h2);
+  --text-desktop-heading-h3-font: var(--font-weight-semibold) var(--font-size-h3)/var(--font-line-height-h3) var(--font-family-primary); /* SemiBold · 28/34px · tracking -1.5% */
+  --text-desktop-heading-h3-letter-spacing: var(--font-letter-spacing-h3);
+  --text-desktop-heading-h4-font: var(--font-weight-medium) var(--font-size-h4)/var(--font-line-height-h4) var(--font-family-primary); /* Medium · 20/26px · tracking -1% */
+  --text-desktop-heading-h4-letter-spacing: var(--font-letter-spacing-h4);
+  --text-desktop-body-large-font: var(--font-weight-regular) var(--font-size-body-large)/var(--font-line-height-body-large) var(--font-family-primary); /* Regular · 20/30px · tracking 0% */
+  --text-desktop-body-large-letter-spacing: var(--font-letter-spacing-body-large);
+  --text-desktop-body-base-font: var(--font-weight-regular) var(--font-size-body-base)/var(--font-line-height-body-base) var(--font-family-primary); /* Regular · 16/26px · tracking 0% */
+  --text-desktop-body-base-letter-spacing: var(--font-letter-spacing-body-base);
+  --text-label-caption-font: var(--font-weight-medium) var(--font-size-caption)/var(--font-line-height-caption) var(--font-family-primary); /* Medium · 12/16px · tracking 5% · CAIXA ALTA */
+  --text-label-caption-letter-spacing: var(--font-letter-spacing-caption);
+  --text-label-caption-text-transform: uppercase;
+  --text-label-overline-font: var(--font-weight-medium) var(--font-size-overline)/var(--font-line-height-overline) var(--font-family-primary); /* Medium · 12/16px · tracking 8% · CAIXA ALTA */
+  --text-label-overline-letter-spacing: var(--font-letter-spacing-overline);
+  --text-label-overline-text-transform: uppercase;
+  --text-desktop-body-large-italic-font: italic 400 var(--font-size-body-large)/var(--font-line-height-body-large) var(--font-family-primary); /* Italic · 20/30px · tracking 0% */
+  --text-desktop-body-large-italic-letter-spacing: var(--font-letter-spacing-body-large);
+  --text-desktop-body-base-bold-font: var(--font-weight-semibold) var(--font-size-body-base)/var(--font-line-height-body-base) var(--font-family-primary); /* SemiBold · 16/26px · tracking 0% */
+  --text-desktop-body-base-bold-letter-spacing: var(--font-letter-spacing-body-base);
+  --text-desktop-body-base-italic-font: italic 400 var(--font-size-body-base)/var(--font-line-height-body-base) var(--font-family-primary); /* Italic · 16/26px · tracking 0% */
+  --text-desktop-body-base-italic-letter-spacing: var(--font-letter-spacing-body-base);
+  --text-desktop-body-small-font: var(--font-weight-regular) var(--font-size-body-small)/var(--font-line-height-body-small) var(--font-family-primary); /* Regular · 14/21px · tracking 0% */
+  --text-desktop-body-small-letter-spacing: var(--font-letter-spacing-body-small);
+  --text-desktop-body-small-italic-font: italic 400 var(--font-size-body-small)/var(--font-line-height-body-small) var(--font-family-primary); /* Italic · 14/21px · tracking 0% */
+  --text-desktop-body-small-italic-letter-spacing: var(--font-letter-spacing-body-small);
+  --text-desktop-editorial-quote-light-font: var(--font-weight-extralight) var(--font-size-quote)/var(--font-line-height-quote) var(--font-family-primary); /* ExtraLight · 28/38px · tracking -1% */
+  --text-desktop-editorial-quote-light-letter-spacing: var(--font-letter-spacing-quote);
+  --text-mobile-display-hero-font: var(--font-weight-bold) 44px/48px var(--font-family-primary); /* Bold · 44/48px · tracking -3% · Valores de Mobile: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Mobile, use font/* /display num frame com modo Mobile). */
+  --text-mobile-display-hero-letter-spacing: -1.32px;
+  --text-mobile-heading-h1-font: var(--font-weight-bold) 36px/40px var(--font-family-primary); /* Bold · 36/40px · tracking -2.5% · Valores de Mobile: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Mobile, use font/* /h1 num frame com modo Mobile). */
+  --text-mobile-heading-h1-letter-spacing: -0.9px;
+  --text-mobile-heading-h2-font: var(--font-weight-semibold) 28px/34px var(--font-family-primary); /* SemiBold · 28/34px · tracking -2% · Valores de Mobile: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Mobile, use font/* /h2 num frame com modo Mobile). */
+  --text-mobile-heading-h2-letter-spacing: -0.56px;
+  --text-mobile-heading-h3-font: var(--font-weight-semibold) 22px/28px var(--font-family-primary); /* SemiBold · 22/28px · tracking -1.5% · Valores de Mobile: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Mobile, use font/* /h3 num frame com modo Mobile). */
+  --text-mobile-heading-h3-letter-spacing: -0.33px;
+  --text-mobile-heading-h4-font: var(--font-weight-medium) 18px/24px var(--font-family-primary); /* Medium · 18/24px · tracking -1% · Valores de Mobile: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Mobile, use font/* /h4 num frame com modo Mobile). */
+  --text-mobile-heading-h4-letter-spacing: -0.18px;
+  --text-mobile-body-large-font: var(--font-weight-regular) 18px/27px var(--font-family-primary); /* Regular · 18/27px · tracking 0% · Valores de Mobile: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Mobile, use font/* /body-large num frame com modo Mobile). */
+  --text-mobile-body-large-letter-spacing: 0px;
+  --text-mobile-body-base-font: var(--font-weight-regular) 16px/25px var(--font-family-primary); /* Regular · 16/25px · tracking 0% · Valores de Mobile: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Mobile, use font/* /body-base num frame com modo Mobile). */
+  --text-mobile-body-base-letter-spacing: 0px;
+  --text-mobile-body-small-font: var(--font-weight-regular) 14px/21px var(--font-family-primary); /* Regular · 14/21px · tracking 0% · Valores de Mobile: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Mobile, use font/* /body-small num frame com modo Mobile). */
+  --text-mobile-body-small-letter-spacing: 0px;
+  --text-mobile-editorial-quote-light-font: var(--font-weight-extralight) 22px/30px var(--font-family-primary); /* ExtraLight · 22/30px · tracking -1% · Valores de Mobile: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Mobile, use font/* /quote num frame com modo Mobile). */
+  --text-mobile-editorial-quote-light-letter-spacing: -0.22px;
+  --text-ui-button-font: var(--font-weight-medium) var(--font-size-button)/var(--font-line-height-button) var(--font-family-primary); /* Medium · 15/20px · tracking 1% */
+  --text-ui-button-letter-spacing: var(--font-letter-spacing-button);
+  --text-ui-navigation-font: var(--font-weight-medium) var(--font-size-navigation)/var(--font-line-height-navigation) var(--font-family-primary); /* Medium · 15/20px · tracking 0% */
+  --text-ui-navigation-letter-spacing: var(--font-letter-spacing-navigation);
+  --text-label-micro-font: var(--font-weight-regular) var(--font-size-micro)/var(--font-line-height-micro) var(--font-family-primary); /* Regular · 11/14px · tracking 6% · CAIXA ALTA */
+  --text-label-micro-letter-spacing: var(--font-letter-spacing-micro);
+  --text-label-micro-text-transform: uppercase;
+  --text-print-display-font: var(--font-weight-bold) 48px/50px var(--font-family-primary); /* Bold · 48/50px · tracking -3% · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /display num frame com modo Print). */
+  --text-print-display-letter-spacing: -1.44px;
+  --text-print-h1-font: var(--font-weight-bold) 28px/32px var(--font-family-primary); /* Bold · 28/32px · tracking -2.5% · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /h1 num frame com modo Print). */
+  --text-print-h1-letter-spacing: -0.7px;
+  --text-print-h2-font: var(--font-weight-semibold) 18px/22px var(--font-family-primary); /* SemiBold · 18/22px · tracking -2% · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /h2 num frame com modo Print). */
+  --text-print-h2-letter-spacing: -0.36px;
+  --text-print-h3-font: var(--font-weight-semibold) 13px/17px var(--font-family-primary); /* SemiBold · 13/17px · tracking -1% · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /h3 num frame com modo Print). */
+  --text-print-h3-letter-spacing: -0.13px;
+  --text-print-lead-font: var(--font-weight-light) 12px/17px var(--font-family-primary); /* Light · 12/17px · tracking 0% · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /body-large num frame com modo Print). */
+  --text-print-lead-letter-spacing: 0px;
+  --text-print-body-font: var(--font-weight-regular) 10px/14.5px var(--font-family-primary); /* Regular · 10/14.5px · tracking 0% · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /body-base num frame com modo Print). */
+  --text-print-body-letter-spacing: 0px;
+  --text-print-body-italic-font: italic 400 10px/14.5px var(--font-family-primary); /* Italic · 10/14.5px · tracking 0% · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /body-base num frame com modo Print). */
+  --text-print-body-italic-letter-spacing: 0px;
+  --text-print-overline-font: var(--font-weight-medium) 8px/11px var(--font-family-primary); /* Medium · 8/11px · tracking 8% · CAIXA ALTA · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /overline num frame com modo Print). */
+  --text-print-overline-letter-spacing: 0.64px;
+  --text-print-overline-text-transform: uppercase;
+  --text-print-caption-font: var(--font-weight-regular) 7.5px/10px var(--font-family-primary); /* Regular · 7.5/10px · tracking 3% · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /caption num frame com modo Print). */
+  --text-print-caption-letter-spacing: 0.225px;
+  --text-desktop-heading-h5-font: var(--font-weight-medium) var(--font-size-h5)/var(--font-line-height-h5) var(--font-family-primary); /* Medium · 18/24px · tracking -0.5% */
+  --text-desktop-heading-h5-letter-spacing: var(--font-letter-spacing-h5);
+  --text-desktop-heading-h6-font: var(--font-weight-semibold) var(--font-size-h6)/var(--font-line-height-h6) var(--font-family-primary); /* SemiBold · 16/22px · tracking 0% */
+  --text-desktop-heading-h6-letter-spacing: var(--font-letter-spacing-h6);
+  --text-mobile-heading-h5-font: var(--font-weight-medium) 16px/22px var(--font-family-primary); /* Medium · 16/22px · tracking -0.5% · Valores de Mobile: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Mobile, use font/* /h5 num frame com modo Mobile). */
+  --text-mobile-heading-h5-letter-spacing: -0.08px;
+  --text-mobile-heading-h6-font: var(--font-weight-semibold) 14px/20px var(--font-family-primary); /* SemiBold · 14/20px · tracking 0% · Valores de Mobile: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Mobile, use font/* /h6 num frame com modo Mobile). */
+  --text-mobile-heading-h6-letter-spacing: 0px;
+  --text-print-h4-font: var(--font-weight-semibold) 11.5px/15px var(--font-family-primary); /* SemiBold · 11.5/15px · tracking -0.5% · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /h4 num frame com modo Print). */
+  --text-print-h4-letter-spacing: -0.058px;
+  --text-print-h5-font: var(--font-weight-semibold) 10.5px/14px var(--font-family-primary); /* SemiBold · 10.5/14px · tracking 0% · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /h5 num frame com modo Print). */
+  --text-print-h5-letter-spacing: 0px;
+  --text-print-h6-font: var(--font-weight-medium) 10px/13px var(--font-family-primary); /* Medium · 10/13px · tracking 0% · Valores de Print: tamanho, entrelinha e tracking fixos (o estilo resolve variáveis só no modo padrão Desktop; para modo Print, use font/* /h6 num frame com modo Print). */
+  --text-print-h6-letter-spacing: 0px;
+}
