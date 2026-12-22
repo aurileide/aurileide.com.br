@@ -349,7 +349,7 @@
   },
   {
     "id": 10,
-    "imagem": "img/02.jpg",
+    "imagem": "img/10.jpg",
     "identificacao": {
       "candidato": "EPITÁCIO CRUZ",
       "ano": 1958,
@@ -1685,7 +1685,7 @@
     "id": 68,
     "imagem": "img/68.jpg",
     "identificacao": {
-      "candidato": "MARCELO LINHARES, VIRGÍLIO TÁVORA, MANUEL DE CASTR",
+      "candidato": "MARCELO LINHARES, VIRGÍLIO TÁVORA, MANUEL DE CASTRO, UBIRATAN AGUIAR",
       "ano": 1978,
       "decada": "1970",
       "sexo": "M",
