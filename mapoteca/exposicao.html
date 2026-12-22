@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exposição · Acervo de Cartazes Políticos do Ceará</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --text: #1c1b18;
+      --muted: #5e5a52;
+      --line: #ddd8ce;
+      --accent: #1f3a5f;
+      --accent-soft: #e8eef5;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 1.25rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: 2rem;
+      align-items: start;
+      padding: 2rem 0 1.5rem;
+    }
+
+    @media (max-width: 760px) {
+      .intro { grid-template-columns: 1fr; }
+    }
+
+    .intro.sem-capa { grid-template-columns: 1fr; }
+
+    .cover {
+      width: 100%;
+      display: block;
+      border-radius: var(--radius);
+      background: #eae6de;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .texto { max-width: 68ch; }
+    .texto p { margin: 0 0 0.9rem; }
+
+    .count {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.1rem;
+      padding-bottom: 3rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover { border-color: var(--accent); }
+
+    .thumb-wrap {
+      aspect-ratio: 3 / 4;
+      background: #eae6de;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-id {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      background: rgba(28, 27, 24, 0.82);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.18rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .card-body { padding: 0.8rem 0.9rem 0.9rem; }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .card-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <a class="back-link" href="index.html">← Voltar para o acervo</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 0 1.25rem;" id="main">
+    <p>Carregando exposição...</p>
+  </main>
+
+  <script src="js/comum.js"></script>
+  <script>
+    async function init() {
+      const main = document.getElementById("main");
+      const id = new URLSearchParams(window.location.search).get("id") || "";
+      const esc = Mapoteca.escapar;
+
+      try {
+        const [cartazes, exposicoes] = await Promise.all([
+          Mapoteca.carregarAcervo(),
+          Mapoteca.carregarExposicoes(),
+        ]);
+        const expo = exposicoes.find((e) => e.id === id);
+
+        if (!expo) {
+          main.innerHTML = `<div class="empty-state" style="margin-top: 2rem;">Exposição não encontrada.</div>`;
+          return;
+        }
+
+        document.title = `${expo.titulo || expo.id} · Acervo de Cartazes Políticos do Ceará`;
+
+        const selecionados = cartazes
+          .filter((c) => Mapoteca.exposicoesDoCartaz(c).includes(expo.id))
+          .sort((a, b) => Number(a.id) - Number(b.id));
+
+        const capa = expo.capa ? Mapoteca.caminhoImagem(expo.capa) : "";
+
+        main.innerHTML = `
+          <section class="intro ${capa ? "" : "sem-capa"}">
+            ${capa ? `<img class="cover" src="${esc(capa)}" alt="" />` : ""}
+            <div>
+              <div class="eyebrow">Exposição</div>
+              <h1>${esc(expo.titulo || expo.id)}</h1>
+              <div class="texto">${Mapoteca.paragrafos(expo.texto)}</div>
+            </div>
+          </section>
+
+          <div class="count">${selecionados.length} ${selecionados.length === 1 ? "cartaz" : "cartazes"}</div>
+
+          <section class="grid">
+            ${selecionados.length
+              ? selecionados.map((c) => {
+                  const f1 = c.identificacao || {};
+                  const idPad = String(c.id).padStart(2, "0");
+                  const img = Mapoteca.caminhoImagem(c.imagem) || `img/${idPad}.jpg`;
+                  return `
+                    <a class="card" href="ficha.html?id=${c.id}">
+                      <div class="thumb-wrap">
+                        <span class="badge-id">#${idPad}</span>
+                        <img src="${esc(img)}" alt="Cartaz de ${esc(f1.candidato || "candidato não identificado")} (${esc(f1.ano || "s/d")})" loading="lazy" />
+                      </div>
+                      <div class="card-body">
+                        <h2 class="card-title">${esc(f1.candidato || "Sem identificação")}</h2>
+                        <div class="card-meta">${esc(f1.ano || "Ano n/i")}${f1.cargo ? ` · ${esc(f1.cargo)}` : ""}</div>
+                      </div>
+                    </a>
+                  `;
+                }).join("")
+              : `<div class="empty-state">Nenhum cartaz ligado a esta exposição ainda.</div>`}
+          </section>
+        `;
+      } catch (err) {
+        main.innerHTML = `<div class="empty-state" style="margin-top: 2rem;">Erro ao carregar os dados: ${esc(err.message)}</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -66,7 +66,7 @@
       padding: 1rem;
       margin: 1.5rem 0;
       display: grid;
-      grid-template-columns: 2fr repeat(4, 1fr);
+      grid-template-columns: 2fr repeat(auto-fit, minmax(140px, 1fr));
       gap: 0.75rem;
       align-items: end;
     }
@@ -247,6 +247,49 @@
       color: var(--muted);
     }
 
+    .expos {
+      margin: 1.5rem 0 0;
+    }
+
+    .expos h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .expos-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .expo-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .expo-card:hover { border-color: var(--accent); }
+
+    .expo-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #eae6de;
+    }
+
+    .expo-card span {
+      padding: 0.7rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
     footer {
       border-top: 1px solid var(--line);
       padding: 1.5rem 1.25rem;
@@ -269,6 +312,11 @@
   </header>
 
   <main class="container" style="padding: 0 1.25rem;">
+    <section class="expos" id="expos" aria-label="Exposições" hidden>
+      <h2>Exposições</h2>
+      <div class="expos-list" id="expos-list"></div>
+    </section>
+
     <section class="filters" aria-label="Filtros do acervo">
       <div class="field">
         <label for="f-search">Buscar (candidato, cidade ou partido)</label>
@@ -289,6 +337,10 @@
       <div class="field">
         <label for="f-cidade">Cidade / Escopo</label>
         <select id="f-cidade"><option value="">Todas</option></select>
+      </div>
+      <div class="field" id="field-expo" hidden>
+        <label for="f-expo">Exposição</label>
+        <select id="f-expo"><option value="">Todas</option></select>
       </div>
     </section>
 
@@ -312,6 +364,7 @@
     </div>
   </footer>
 
+  <script src="js/comum.js"></script>
   <script>
     const state = {
       cartazes: [],
@@ -320,18 +373,15 @@
       regime: "",
       cargo: "",
       cidade: "",
+      expo: "",
+      exposicoes: [],
       onlyAnalyzed: false,
     };
 
+    // Só conta como análise o grupo que tem algum campo preenchido.
     const hasExtraAnalysis = (c) =>
-      Boolean(
-        c.informacao ||
-        c.tipografia ||
-        c.ilustracoes ||
-        c.cor ||
-        c.categorizacao ||
-        c.design_informacao
-      );
+      [c.informacao, c.tipografia, c.ilustracoes, c.cor, c.categorizacao, c.design_informacao]
+        .some(Mapoteca.temValor);
 
     const getDecade = (ano) => (ano ? `${Math.floor(Number(ano) / 10) * 10}s` : "");
 
@@ -357,7 +407,7 @@
 
     function imageCandidates(c) {
       const base = [];
-      if (c.imagem) base.push(c.imagem);
+      if (c.imagem) base.push(Mapoteca.caminhoImagem(c.imagem));
       const idPad = String(c.id).padStart(2, "0");
       base.push(`img/${idPad}.jpg`);
       return base;
@@ -385,6 +435,7 @@
         if (state.regime && (f1.regime || "") !== state.regime) return false;
         if (state.cargo && (f1.cargo || "") !== state.cargo) return false;
         if (state.cidade && (f1.cidade || "") !== state.cidade) return false;
+        if (state.expo && !Mapoteca.exposicoesDoCartaz(c).includes(state.expo)) return false;
 
         if (q) {
           const haystack = normalize(
@@ -437,19 +488,41 @@
         .join("");
     }
 
+    async function renderExposicoes() {
+      state.exposicoes = await Mapoteca.carregarExposicoes();
+      if (!state.exposicoes.length) return;
+
+      const esc = Mapoteca.escapar;
+      document.getElementById("expos-list").innerHTML = state.exposicoes
+        .map((e) => `
+          <a class="expo-card" href="exposicao.html?id=${encodeURIComponent(e.id)}">
+            ${e.capa ? `<img src="${esc(Mapoteca.caminhoImagem(e.capa))}" alt="" loading="lazy" />` : ""}
+            <span>${esc(e.titulo || e.id)}</span>
+          </a>
+        `)
+        .join("");
+      document.getElementById("expos").hidden = false;
+
+      const select = document.getElementById("f-expo");
+      state.exposicoes.forEach((e) => {
+        const opt = document.createElement("option");
+        opt.value = e.id;
+        opt.textContent = e.titulo || e.id;
+        select.appendChild(opt);
+      });
+      document.getElementById("field-expo").hidden = false;
+    }
+
     async function init() {
       try {
-        const res = await fetch("data/acervo.json");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-
-        state.cartazes = Array.isArray(data) ? data : (data.cartazes || []);
+        state.cartazes = await Mapoteca.carregarAcervo();
 
         populateSelect("f-decade", state.cartazes.map((c) => getDecade(c.identificacao?.ano)));
         populateSelect("f-regime", state.cartazes.map((c) => c.identificacao?.regime));
         populateSelect("f-cargo", state.cartazes.map((c) => c.identificacao?.cargo));
         populateSelect("f-cidade", state.cartazes.map((c) => c.identificacao?.cidade));
 
+        await renderExposicoes();
         render();
       } catch (err) {
         document.getElementById("gallery").innerHTML =
@@ -482,18 +555,25 @@
       state.onlyAnalyzed = e.target.checked;
       render();
     });
+    document.getElementById("f-expo").addEventListener("change", (e) => {
+      state.expo = e.target.value;
+      render();
+    });
+
     document.getElementById("btn-clear").addEventListener("click", () => {
       state.search = "";
       state.decade = "";
       state.regime = "";
       state.cargo = "";
       state.cidade = "";
+      state.expo = "";
       state.onlyAnalyzed = false;
       document.getElementById("f-search").value = "";
       document.getElementById("f-decade").value = "";
       document.getElementById("f-regime").value = "";
       document.getElementById("f-cargo").value = "";
       document.getElementById("f-cidade").value = "";
+      document.getElementById("f-expo").value = "";
       document.getElementById("f-analyzed").checked = false;
       render();
     });

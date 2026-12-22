@@ -146,6 +146,14 @@
       font-weight: 500;
     }
 
+    .expo-links {
+      margin: -0.6rem 0 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .expo-links a { color: var(--accent); }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
@@ -258,6 +266,7 @@
     <img id="lightbox-img" alt="Visualização ampliada do cartaz" />
   </div>
 
+  <script src="js/comum.js"></script>
   <script>
     const formatVal = (v) => {
       if (v === null || v === undefined || v === "") return "—";
@@ -274,12 +283,12 @@
 
     function buildTabs(c) {
       const f1 = c.identificacao || {};
-      const f2 = c.informacao;
-      const f3 = c.tipografia;
-      const f4 = c.ilustracoes;
-      const f5 = c.cor;
-      const f6 = c.categorizacao;
-      const f7 = c.design_informacao;
+      const f2 = Mapoteca.temValor(c.informacao) ? c.informacao : null;
+      const f3 = Mapoteca.temValor(c.tipografia) ? c.tipografia : null;
+      const f4 = Mapoteca.temValor(c.ilustracoes) ? c.ilustracoes : null;
+      const f5 = Mapoteca.temValor(c.cor) ? c.cor : null;
+      const f6 = Mapoteca.temValor(c.categorizacao) ? c.categorizacao : null;
+      const f7 = Mapoteca.temValor(c.design_informacao) ? c.design_informacao : null;
 
       const func = f7?.funcionais || {};
       const est = f7?.esteticos || {};
@@ -422,10 +431,8 @@
       const main = document.getElementById("main");
 
       try {
-        const res = await fetch("data/acervo.json");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const cartazes = Array.isArray(data) ? data : (data.cartazes || []);
+        const cartazes = await Mapoteca.carregarAcervo();
+        const exposicoes = await Mapoteca.carregarExposicoes();
         const idx = cartazes.findIndex((c) => Number(c.id) === id);
         const c = cartazes[idx >= 0 ? idx : 0];
 
@@ -445,9 +452,16 @@
         `;
 
         const idPad = String(c.id).padStart(2, "0");
-        const primaryImg = c.imagem || `img/${idPad}.jpg`;
+        const primaryImg = Mapoteca.caminhoImagem(c.imagem) || `img/${idPad}.jpg`;
         const fallbackImg = `img/${idPad}.jpg`;
         const tabs = buildTabs(c);
+        const expoIds = Mapoteca.exposicoesDoCartaz(c);
+        const expoDoCartaz = exposicoes.filter((e) => expoIds.includes(e.id));
+        const expoHtml = expoDoCartaz.length
+          ? `<div class="expo-links">Faz parte de: ${expoDoCartaz
+              .map((e) => `<a href="exposicao.html?id=${encodeURIComponent(e.id)}">${Mapoteca.escapar(e.titulo || e.id)}</a>`)
+              .join(", ")}</div>`
+          : "";
 
         main.innerHTML = `
           <aside class="poster-box">
@@ -475,6 +489,7 @@
               ${f1.partido ? `<span class="tag">${f1.partido}</span>` : ""}
               ${f1.cidade ? `<span class="tag">${f1.cidade}</span>` : ""}
             </div>
+            ${expoHtml}
 
             <div class="tabs" role="tablist">
               ${tabs.map((t, i) => `
