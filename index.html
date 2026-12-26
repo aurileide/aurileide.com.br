@@ -26,6 +26,7 @@
       --color-text-secondary: #555452;
       --color-text-accent: #aa2d14;
       --color-border-strong: #222122;
+      --color-feedback-processing-strong: #0142b4;
       --color-marker-point: #c24229;
       --color-action-primary-default: #c24229;
       --color-action-primary-hover: #aa2d14;
@@ -93,7 +94,11 @@
     .abertura { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--space-layout-gutter); align-items: center; }
     .texto { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 32px; }
     .ponto { grid-column: 9 / span 4; display: flex; justify-content: center; }
-    .ponto::before { content: ""; flex: none; width: min(var(--ponto-grafico), 100%); aspect-ratio: 1 / 1; border-radius: 999px; background: var(--color-marker-point); }
+    /* Ilustração "Manutenção" da biblioteca do Ponto (página 08): estado processando.
+       O círculo flutua sobre o quadrado, sem encostar: a página está voltando ao lugar. */
+    .ilustracao { flex: none; display: block; width: min(var(--ponto-grafico), 100%); height: auto; aspect-ratio: 1 / 1; }
+    .ilustracao .forma-estrutura { fill: var(--color-border-strong); }
+    .ilustracao .forma-assunto { fill: var(--color-feedback-processing-strong); }
 
     .divider { height: var(--divider-section); background: var(--color-border-strong); border: 0; margin: 0; }
     .rotulo { margin: 0; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.96px; text-transform: uppercase; color: var(--color-text-secondary); }
@@ -159,7 +164,12 @@
           </a>
         </div>
       </div>
-      <div class="ponto" aria-hidden="true"></div>
+      <div class="ponto">
+        <svg class="ilustracao" viewBox="0 0 192 192" aria-hidden="true" focusable="false">
+          <rect class="forma-estrutura" x="40" y="80" width="112" height="112"/>
+          <circle class="forma-assunto" cx="96" cy="32" r="32"/>
+        </svg>
+      </div>
     </div>
   </main>
 
