@@ -3,54 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coisas da Aurileide</title>
-<meta name="description" content="Usabilidade, UX/UI, avaliação heurística, formulários, mensagens de erro, limitação de caracteres">
-<link rel="icon" href="assets/img/logo.png" type="image/png">
+<title>Aurileide Alves · Product designer sênior</title>
+<meta name="description" content="Aurileide Alves, product designer sênior em Fortaleza. Atuando no mercado desde 2000.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<link rel="stylesheet" href="assets/css/ponto-tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/menu.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header class="site-header"><div class="container bar"><a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="40" height="36"><span>Coisas da Aurileide</span></a><nav class="site-nav" aria-label="Principal"><ul><li><a href="index.html" aria-current="page">home</a></li><li class="has-sub"><a href="portfolio/index.html">portfólio</a><ul class="sub"><li><a href="portfolio/ebook.html">E-book</a></li><li><a href="portfolio/para-entidades.html">Para entidades</a></li><li><a href="portfolio/storyboards.html">Storyboards</a></li><li><a href="portfolio/usabilidade-formulario.html">Usabilidade de formulário</a></li></ul></li><li><a href="sobre.html">sobre</a></li><li><a href="contato.html">contato</a></li><li class="lang"><a href="en/work/index.html" hreflang="en" lang="en">EN</a></li></ul></nav></div></header>
-<main id="conteudo">
-<section class="band band-gray hero hero-home">
-<div class="container">
-<h1>Oi! Sou <span class="accent">Aurileide</span>, designer apaixonada por descobrir novas formas de fazer as coisas, compartilhar o conhecimento com os outros e ajudá-los a alcançar suas metas.</h1>
-<p><span class="accent">👇 </span><span class="accent">Veja alguns dos meus trabalhos</span><span class="accent">.</span></p>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="navbar">
+  <div class="navbar__inner">
+    <a class="marca t-h5" href="index.html"><span class="ponto" aria-hidden="true"></span>aurileide</a>
+    <nav aria-label="Principal">
+      <ul class="navbar__links">
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="index.html#trabalhos">Trabalhos</a></li>
+          <li><a href="ponto.html">Ponto</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+    <!-- Pendente: botão "Currículo" (Button Primary Small) entra quando o PDF do currículo estiver no site. -->
+    <button class="navbar__menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg class="icon-menu" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg><svg class="icon-close" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Principal (celular)">
+    <ul class="menu__list">
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="index.html#trabalhos">Trabalhos</a></li>
+          <li><a href="ponto.html">Ponto</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contato.html">Contato</a></li>
+    </ul>
+  </nav>
+  <div class="menu__footer">
+    <!-- Pendente: botão "Currículo (PDF)" entra quando o PDF do currículo estiver no site. -->
+    <ul class="menu__contacts">
+      <li><a class="link-btn link-btn--small" href="mailto:aurileide@gmail.com">E-mail</a></li>
+      <li><a class="link-btn link-btn--small" href="https://www.linkedin.com/in/aurileide/">LinkedIn</a></li>
+    </ul>
+  </div>
 </div>
-</section>
-<section class="band band-light">
-<div class="container"><div class="grid cols-2">
-<div class="col">
-<a class="card-img" href="portfolio/usabilidade-formulario.html" tabindex="-1" aria-hidden="true"><img src="assets/img/cards/usability-pt.png" alt="" width="1280" height="719" loading="eager"></a>
-<h2 class="c-accent card-title"><a href="portfolio/usabilidade-formulario.html">Estudo de caso: análise de usabilidade em formulários</a></h2>
-<p><strong>TÓPICOS</strong></p>
-<p>Usabilidade, UX/UI, avaliação heurística, formulários, mensagens de erro, limitação de caracteres</p>
-</div>
-<div class="col">
-<a class="card-img" href="portfolio/para-entidades.html" tabindex="-1" aria-hidden="true"><img src="assets/img/cards/npo-pt.png" alt="" width="480" height="270" loading="lazy"></a>
-<h2 class="c-accent card-title"><a href="portfolio/para-entidades.html">Acertando o tom para comunicar <br>com eficiência</a></h2>
-<p><strong>TÓPICOS</strong> <br>Design centrado no usuário, UX/UI, etapas do processo de design, prototipação, resultados.</p>
-</div>
-</div></div>
-</section>
-<section class="band band-gray">
-<div class="container"><div class="grid cols-2">
-<div class="col">
-<a class="card-img" href="portfolio/storyboards.html" tabindex="-1" aria-hidden="true"><img src="assets/img/cards/storyboards.jpg" alt="" width="1280" height="719" loading="lazy"></a>
-<h2 class="card-title"><a href="portfolio/storyboards.html">Ideação com storyboards</a></h2>
-<p><strong>TÓPICOS</strong> <br>Design centrado no usuário, criação de storyboards, ideação</p>
-</div>
-<div class="col">
-<a class="card-img" href="portfolio/ebook.html" tabindex="-1" aria-hidden="true"><img src="assets/img/cards/ebook.jpg" alt="" width="1280" height="719" loading="lazy"></a>
-<h2 class="card-title"><a href="portfolio/ebook.html">Free Fit Travel Guide</a></h2>
-<p><strong>O QUE FIZ</strong><br>Design de interface</p>
-</div>
-</div></div>
-</section>
+<main id="conteudo" class="page-section content">
+  <div class="column">
+    <section class="hero" aria-labelledby="titulo-inicio">
+      <div class="hero__text">
+        <p class="t-overline">Product designer sênior</p>
+        <h1 class="t-display" id="titulo-inicio"><span class="hero__name">Aurileide</span> <span class="hero__name">Alves</span></h1>
+        <p class="t-body-large t-secondary t-reading">Atuando no mercado desde 2000, combino estratégia, design e tecnologia para criar experiências digitais que transformam negócios e impactam pessoas.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#trabalhos">Conferir portfólio</a>
+          <a class="btn btn--secondary" href="sobre.html">Sobre mim</a>
+        </div>
+      </div>
+      <div class="hero__ponto" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="block" id="trabalhos" aria-labelledby="titulo-trabalhos">
+      <hr class="divider-section">
+      <h2 class="t-h2" id="titulo-trabalhos">Trabalhos</h2>
+      <ul class="cards">
+        <li class="card">
+          <div class="card__image"><p class="t-caption">Imagem 3:2</p></div>
+          <p class="t-overline t-overline--accent">Design system</p>
+          <h3 class="t-h4">Ponto</h3>
+          <p class="t-body-small card__description">Design system pessoal inspirado na Bauhaus e em Kandinsky, construído do zero em Figma.</p>
+          <hr class="divider-local">
+          <p class="t-caption">Estudo de caso</p>
+          <a class="btn btn--secondary btn--small" href="ponto.html">Confira o estudo de caso</a>
+        </li>
+        <li class="card">
+          <div class="card__image"><p class="t-caption">Imagem 3:2</p></div>
+          <p class="t-overline t-overline--accent">Acervo</p>
+          <h3 class="t-h4">Mapoteca</h3>
+          <p class="t-body-small card__description">Acervo que cataloga e analisa cartazes políticos cearenses.</p>
+          <hr class="divider-local">
+          <p class="t-caption">Projeto pessoal</p>
+          <a class="btn btn--secondary btn--small" href="mapoteca/">Acesse o acervo</a>
+        </li>
+        <li class="card">
+          <div class="card__image"><p class="t-caption">Imagem 3:2</p></div>
+          <p class="t-overline t-overline--accent">Pesquisa</p>
+          <h3 class="t-h4">Taxonomia das etiquetas têxteis</h3>
+          <p class="t-body-small card__description">Pesquisa de doutorado sobre a simbologia das etiquetas têxteis.</p>
+          <hr class="divider-local">
+          <p class="t-caption">Em breve</p>
+        </li>
+      </ul>
+    </section>
+  </div>
 </main>
-<footer class="site-footer"><div class="container"><p><a href="mailto:aurileide@gmail.com">Gmail</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/aurileide/" target="_blank" rel="noopener">LinkedIn</a></p></div></footer>
+<footer class="footer">
+  <div class="footer__inner">
+    <hr class="divider-section">
+    <div class="footer__cols">
+      <div class="footer__signature">
+        <a class="marca t-h5" href="index.html"><span class="ponto" aria-hidden="true"></span>aurileide</a>
+        <p class="t-body-small t-secondary">Product Designer Senior com foco em design financeiro e editorial. Transformando ideias em experiências desde 2000.</p>
+      </div>
+      <nav class="footer__group" aria-label="Páginas">
+        <p class="t-overline">Páginas</p>
+        <ul>
+            <li><a class="link-btn link-btn--small" href="index.html">Início</a></li>
+            <li><a class="link-btn link-btn--small" href="index.html#trabalhos">Trabalhos</a></li>
+            <li><a class="link-btn link-btn--small" href="ponto.html">Ponto</a></li>
+            <li><a class="link-btn link-btn--small" href="sobre.html">Sobre</a></li>
+            <li><a class="link-btn link-btn--small" href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="footer__group">
+        <p class="t-overline">Contato</p>
+        <ul>
+            <li><a class="link-btn link-btn--small" href="mailto:aurileide@gmail.com">E-mail</a></li>
+            <li><a class="link-btn link-btn--small" href="https://www.linkedin.com/in/aurileide/">LinkedIn</a></li>
+            <!-- Pendentes: Currículo (PDF), Lattes e ORCID, quando os endereços estiverem definidos. -->
+        </ul>
+      </div>
+    </div>
+    <hr class="divider-zone">
+    <p class="t-caption footer__bottom">© 2026 Aurileide · Feito com o Ponto</p>
+  </div>
+</footer>
 </body>
 </html>
