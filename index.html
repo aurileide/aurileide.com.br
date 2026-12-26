@@ -1,56 +1,169 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coisas da Aurileide</title>
-<meta name="description" content="Usabilidade, UX/UI, avaliação heurística, formulários, mensagens de erro, limitação de caracteres">
-<link rel="icon" href="assets/img/logo.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site em manutenção · Aurileide Alves</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <!--
+    Página de manutenção do site pessoal, feita com o Ponto (frames "Manutenção · Desktop 1366"
+    e "Manutenção · Celular 390" na página 06 do arquivo do Ponto no Figma).
+    Tudo fica neste arquivo: nada depende das outras pastas do site, que podem estar sendo mexidas.
+    No GitHub Pages ela sai com o código 200, porque o GitHub Pages não deixa escolher código nem cabeçalhos.
+    Por isso não tem noindex: se o Google passar durante a manutenção, a página inicial não sai da busca.
+    Use por pouco tempo.
+  -->
+  <style>
+    /* Tokens do Ponto usados nesta página (valores de ponto-tokens/tokens.css) */
+    :root {
+      --color-surface-canvas: #ffffff;
+      --color-text-primary: #222122;
+      --color-text-secondary: #555452;
+      --color-text-accent: #aa2d14;
+      --color-border-strong: #222122;
+      --color-marker-point: #c24229;
+      --color-action-primary-default: #c24229;
+      --color-action-primary-hover: #aa2d14;
+      --color-action-primary-active: #901a00;
+      --color-action-primary-text-on-primary: #ffffff;
+      --color-focus-ring: #0c65ff;
+      --font-family-primary: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --layout-max-width: 1070px;
+      --space-layout-margin: 32px;
+      --space-layout-gutter: 32px;
+      --space-layout-section: 64px;
+      --divider-section: 4px;
+      --topo-altura: 72px;
+      --ponto-grafico: 320px;
+      --title-size: 72px;
+      --title-line: 76px;
+      --title-tracking: -2.16px;
+      --body-size: 20px;
+      --body-line: 30px;
+    }
+    @media (max-width: 1023px) {
+      :root { --space-layout-gutter: 24px; }
+    }
+    @media (max-width: 767px) {
+      :root {
+        --space-layout-margin: 24px;
+        --space-layout-gutter: 16px;
+        --space-layout-section: 40px;
+        --topo-altura: 64px;
+        --ponto-grafico: 96px;
+        --title-size: 44px;
+        --title-line: 48px;
+        --title-tracking: -1.32px;
+        --body-size: 18px;
+        --body-line: 27px;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--color-surface-canvas);
+      color: var(--color-text-primary);
+      font-family: var(--font-family-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+    .coluna {
+      width: 100%;
+      max-width: calc(var(--layout-max-width) + 2 * var(--space-layout-margin));
+      margin: 0 auto;
+      padding: 0 var(--space-layout-margin);
+    }
+
+    /* Topo: só a Marca */
+    .topo .coluna { height: var(--topo-altura); display: flex; align-items: center; }
+    .marca { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 18px; line-height: 24px; letter-spacing: -0.09px; color: var(--color-text-primary); }
+    .marca::before { content: ""; width: 10px; height: 10px; border-radius: 999px; background: var(--color-marker-point); }
+
+    /* Conteúdo centrado na altura da tela */
+    main { flex: 1; display: flex; align-items: center; padding: var(--space-layout-section) 0; }
+    .abertura { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--space-layout-gutter); align-items: center; }
+    .texto { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 32px; }
+    .ponto { grid-column: 9 / span 4; display: flex; justify-content: center; }
+    .ponto::before { content: ""; width: var(--ponto-grafico); height: var(--ponto-grafico); border-radius: 999px; background: var(--color-marker-point); }
+
+    .divider { height: var(--divider-section); background: var(--color-border-strong); border: 0; margin: 0; }
+    .rotulo { margin: 0; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.96px; text-transform: uppercase; color: var(--color-text-secondary); }
+    h1 { margin: 0; font-weight: 700; font-size: var(--title-size); line-height: var(--title-line); letter-spacing: var(--title-tracking); }
+    .descricao { margin: 0; max-width: 576px; font-size: var(--body-size); line-height: var(--body-line); }
+
+    .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .botao, .link {
+      font: 500 15px/20px var(--font-family-primary);
+      letter-spacing: 0.15px;
+      text-decoration: none;
+    }
+    .botao {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 24px; border-radius: 0;
+      background: var(--color-action-primary-default);
+      color: var(--color-action-primary-text-on-primary);
+    }
+    .botao:hover { background: var(--color-action-primary-hover); }
+    .botao:active { background: var(--color-action-primary-active); }
+    .link { display: inline-flex; align-items: center; gap: 4px; color: var(--color-text-accent); }
+    .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .link svg { width: 16px; height: 16px; }
+    a:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+
+    /* Rodapé */
+    .rodape .coluna { padding-top: 32px; padding-bottom: 32px; }
+    .rodape p { margin: 0; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-text-secondary); }
+
+    /* Celular: ponto acima do texto, botão na largura toda */
+    @media (max-width: 767px) {
+      .abertura { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
+      .texto { gap: 24px; }
+      .ponto { order: -1; justify-content: flex-start; }
+      .acoes { flex-direction: column; align-items: stretch; }
+      .botao { width: 100%; }
+      .link { justify-content: center; }
+      .rodape .coluna { padding-top: 24px; padding-bottom: 24px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .botao { transition: background-color 120ms ease; }
+    }
+  </style>
 </head>
 <body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header class="site-header"><div class="container bar"><a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="40" height="36"><span>Coisas da Aurileide</span></a><nav class="site-nav" aria-label="Principal"><ul><li><a href="index.html" aria-current="page">home</a></li><li class="has-sub"><a href="portfolio/index.html">portfólio</a><ul class="sub"><li><a href="portfolio/ebook.html">E-book</a></li><li><a href="portfolio/para-entidades.html">Para entidades</a></li><li><a href="portfolio/storyboards.html">Storyboards</a></li><li><a href="portfolio/usabilidade-formulario.html">Usabilidade de formulário</a></li></ul></li><li><a href="sobre.html">sobre</a></li><li><a href="contato.html">contato</a></li><li class="lang"><a href="en/work/index.html" hreflang="en" lang="en">EN</a></li></ul></nav></div></header>
-<main id="conteudo">
-<section class="band band-gray hero hero-home">
-<div class="container">
-<h1>Oi! Sou <span class="accent">Aurileide</span>, designer apaixonada por descobrir novas formas de fazer as coisas, compartilhar o conhecimento com os outros e ajudá-los a alcançar suas metas.</h1>
-<p><span class="accent">👇 </span><span class="accent">Veja alguns dos meus trabalhos</span><span class="accent">.</span></p>
-</div>
-</section>
-<section class="band band-light">
-<div class="container"><div class="grid cols-2">
-<div class="col">
-<a class="card-img" href="portfolio/usabilidade-formulario.html" tabindex="-1" aria-hidden="true"><img src="assets/img/cards/usability-pt.png" alt="" width="1280" height="719" loading="eager"></a>
-<h2 class="c-accent card-title"><a href="portfolio/usabilidade-formulario.html">Estudo de caso: análise de usabilidade em formulários</a></h2>
-<p><strong>TÓPICOS</strong></p>
-<p>Usabilidade, UX/UI, avaliação heurística, formulários, mensagens de erro, limitação de caracteres</p>
-</div>
-<div class="col">
-<a class="card-img" href="portfolio/para-entidades.html" tabindex="-1" aria-hidden="true"><img src="assets/img/cards/npo-pt.png" alt="" width="480" height="270" loading="lazy"></a>
-<h2 class="c-accent card-title"><a href="portfolio/para-entidades.html">Acertando o tom para comunicar <br>com eficiência</a></h2>
-<p><strong>TÓPICOS</strong> <br>Design centrado no usuário, UX/UI, etapas do processo de design, prototipação, resultados.</p>
-</div>
-</div></div>
-</section>
-<section class="band band-gray">
-<div class="container"><div class="grid cols-2">
-<div class="col">
-<a class="card-img" href="portfolio/storyboards.html" tabindex="-1" aria-hidden="true"><img src="assets/img/cards/storyboards.jpg" alt="" width="1280" height="719" loading="lazy"></a>
-<h2 class="card-title"><a href="portfolio/storyboards.html">Ideação com storyboards</a></h2>
-<p><strong>TÓPICOS</strong> <br>Design centrado no usuário, criação de storyboards, ideação</p>
-</div>
-<div class="col">
-<a class="card-img" href="portfolio/ebook.html" tabindex="-1" aria-hidden="true"><img src="assets/img/cards/ebook.jpg" alt="" width="1280" height="719" loading="lazy"></a>
-<h2 class="card-title"><a href="portfolio/ebook.html">Free Fit Travel Guide</a></h2>
-<p><strong>O QUE FIZ</strong><br>Design de interface</p>
-</div>
-</div></div>
-</section>
-</main>
-<footer class="site-footer"><div class="container"><p><a href="mailto:aurileide@gmail.com">Gmail</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/aurileide/" target="_blank" rel="noopener">LinkedIn</a></p></div></footer>
+  <header class="topo">
+    <div class="coluna">
+      <span class="marca">aurileide</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="coluna abertura">
+      <div class="texto">
+        <hr class="divider">
+        <p class="rotulo">Em manutenção</p>
+        <h1>Volto já.</h1>
+        <p class="descricao">Estou reorganizando o site e ele volta ao ar em breve. Enquanto isso, você pode falar comigo por e-mail ou pelo LinkedIn.</p>
+        <div class="acoes">
+          <a class="botao" href="mailto:aurileide@gmail.com">Envie um e-mail</a>
+          <a class="link" href="https://www.linkedin.com/in/aurileide/">Acesse o LinkedIn
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="ponto" aria-hidden="true"></div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="coluna">
+      <p>© 2026 Aurileide Alves</p>
+    </div>
+  </footer>
 </body>
 </html>
