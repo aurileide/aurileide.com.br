@@ -26,7 +26,6 @@
       --color-text-secondary: #555452;
       --color-text-accent: #aa2d14;
       --color-border-strong: #222122;
-      --color-feedback-processing-strong: #0142b4;
       --color-marker-point: #c24229;
       --color-action-primary-default: #c24229;
       --color-action-primary-hover: #aa2d14;
@@ -40,7 +39,6 @@
       --space-layout-section: 64px;
       --divider-section: 4px;
       --topo-altura: 72px;
-      --ponto-grafico: 320px;
       --title-size: 72px;
       --title-line: 76px;
       --title-tracking: -2.16px;
@@ -56,7 +54,6 @@
         --space-layout-gutter: 16px;
         --space-layout-section: 40px;
         --topo-altura: 64px;
-        --ponto-grafico: 96px;
         --title-size: 44px;
         --title-line: 48px;
         --title-tracking: -1.32px;
@@ -92,13 +89,7 @@
     /* Conteúdo centrado na altura da tela */
     main { flex: 1; display: flex; align-items: center; padding: var(--space-layout-section) 0; }
     .abertura { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--space-layout-gutter); align-items: center; }
-    .texto { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 32px; }
-    .ponto { grid-column: 9 / span 4; display: flex; justify-content: center; }
-    /* Ilustração "Manutenção" da biblioteca do Ponto (página 08): estado processando.
-       O círculo flutua sobre o quadrado, sem encostar: a página está voltando ao lugar. */
-    .ilustracao { flex: none; display: block; width: min(var(--ponto-grafico), 100%); height: auto; aspect-ratio: 1 / 1; }
-    .ilustracao .forma-estrutura { fill: var(--color-border-strong); }
-    .ilustracao .forma-assunto { fill: var(--color-feedback-processing-strong); }
+    .texto { grid-column: 1 / span 12; display: flex; flex-direction: column; gap: 32px; }
 
     .divider { height: var(--divider-section); background: var(--color-border-strong); border: 0; margin: 0; }
     .rotulo { margin: 0; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.96px; text-transform: uppercase; color: var(--color-text-secondary); }
@@ -128,11 +119,10 @@
     .rodape .coluna { padding-top: 32px; padding-bottom: 32px; }
     .rodape p { margin: 0; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-text-secondary); }
 
-    /* Celular: ponto acima do texto, botão na largura toda */
+    /* Celular: botão na largura toda */
     @media (max-width: 767px) {
       .abertura { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
       .texto { gap: 24px; }
-      .ponto { order: -1; justify-content: flex-start; }
       .acoes { flex-direction: column; align-items: stretch; }
       .botao { width: 100%; }
       .link { justify-content: center; }
@@ -163,12 +153,6 @@
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
           </a>
         </div>
-      </div>
-      <div class="ponto">
-        <svg class="ilustracao" viewBox="0 0 192 192" aria-hidden="true" focusable="false">
-          <rect class="forma-estrutura" x="40" y="80" width="112" height="112"/>
-          <circle class="forma-assunto" cx="96" cy="32" r="32"/>
-        </svg>
       </div>
     </div>
   </main>
