@@ -90,7 +90,7 @@
     .abertura { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--space-layout-gutter); align-items: center; }
     .texto { grid-column: 1 / span 8; display: flex; flex-direction: column; gap: 32px; }
     .ponto { grid-column: 9 / span 4; display: flex; justify-content: center; }
-    .ponto::before { content: ""; width: var(--ponto-grafico); height: var(--ponto-grafico); border-radius: 999px; background: var(--color-marker-point); }
+    .ponto::before { content: ""; flex: none; width: min(var(--ponto-grafico), 100%); aspect-ratio: 1 / 1; border-radius: 999px; background: var(--color-marker-point); }
 
     .divider { height: var(--divider-section); background: var(--color-border-strong); border: 0; margin: 0; }
     .rotulo { margin: 0; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.96px; text-transform: uppercase; color: var(--color-text-secondary); }
