@@ -1,166 +1,137 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Site em manutenção · Aurileide Alves</title>
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <!--
-    Página de manutenção do site pessoal, feita com o Ponto (frames "Manutenção · Desktop 1366"
-    e "Manutenção · Celular 390" na página 06 do arquivo do Ponto no Figma).
-    Tudo fica neste arquivo: nada depende das outras pastas do site, que podem estar sendo mexidas.
-    No GitHub Pages ela sai com o código 200, porque o GitHub Pages não deixa escolher código nem cabeçalhos.
-    Por isso não tem noindex: se o Google passar durante a manutenção, a página inicial não sai da busca.
-    Use por pouco tempo.
-  -->
-  <style>
-    /* Tokens do Ponto usados nesta página (valores de ponto-tokens/tokens.css) */
-    :root {
-      --color-surface-canvas: #ffffff;
-      --color-text-primary: #222122;
-      --color-text-secondary: #555452;
-      --color-text-accent: #aa2d14;
-      --color-border-strong: #222122;
-      --color-marker-point: #c24229;
-      --color-action-primary-default: #c24229;
-      --color-action-primary-hover: #aa2d14;
-      --color-action-primary-active: #901a00;
-      --color-action-primary-text-on-primary: #ffffff;
-      --color-focus-ring: #0c65ff;
-      --font-family-primary: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      --layout-max-width: 1070px;
-      --space-layout-margin: 32px;
-      --space-layout-gutter: 32px;
-      --space-layout-section: 64px;
-      --divider-section: 4px;
-      --topo-altura: 72px;
-      --title-size: 72px;
-      --title-line: 76px;
-      --title-tracking: -2.16px;
-      --body-size: 20px;
-      --body-line: 30px;
-    }
-    @media (max-width: 1023px) {
-      :root { --space-layout-gutter: 24px; }
-    }
-    @media (max-width: 767px) {
-      :root {
-        --space-layout-margin: 24px;
-        --space-layout-gutter: 16px;
-        --space-layout-section: 40px;
-        --topo-altura: 64px;
-        --title-size: 44px;
-        --title-line: 48px;
-        --title-tracking: -1.32px;
-        --body-size: 18px;
-        --body-line: 27px;
-      }
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; }
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      background: var(--color-surface-canvas);
-      color: var(--color-text-primary);
-      font-family: var(--font-family-primary);
-      -webkit-font-smoothing: antialiased;
-    }
-    .coluna {
-      width: 100%;
-      max-width: calc(var(--layout-max-width) + 2 * var(--space-layout-margin));
-      margin: 0 auto;
-      padding: 0 var(--space-layout-margin);
-    }
-
-    /* Topo: só a Marca */
-    .topo .coluna { height: var(--topo-altura); display: flex; align-items: center; }
-    .marca { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 18px; line-height: 24px; letter-spacing: -0.09px; color: var(--color-text-primary); }
-    .marca::before { content: ""; width: 10px; height: 10px; border-radius: 999px; background: var(--color-marker-point); }
-
-    /* Conteúdo centrado na altura da tela */
-    main { flex: 1; display: flex; align-items: center; padding: var(--space-layout-section) 0; }
-    .abertura { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--space-layout-gutter); align-items: center; }
-    .texto { grid-column: 1 / span 12; display: flex; flex-direction: column; gap: 32px; }
-
-    .divider { height: var(--divider-section); background: var(--color-border-strong); border: 0; margin: 0; }
-    .rotulo { margin: 0; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.96px; text-transform: uppercase; color: var(--color-text-secondary); }
-    h1 { margin: 0; font-weight: 700; font-size: var(--title-size); line-height: var(--title-line); letter-spacing: var(--title-tracking); }
-    .descricao { margin: 0; max-width: 576px; font-size: var(--body-size); line-height: var(--body-line); }
-
-    .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-    .botao, .link {
-      font: 500 15px/20px var(--font-family-primary);
-      letter-spacing: 0.15px;
-      text-decoration: none;
-    }
-    .botao {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 12px 24px; border-radius: 0;
-      background: var(--color-action-primary-default);
-      color: var(--color-action-primary-text-on-primary);
-    }
-    .botao:hover { background: var(--color-action-primary-hover); }
-    .botao:active { background: var(--color-action-primary-active); }
-    .link { display: inline-flex; align-items: center; gap: 4px; color: var(--color-text-accent); }
-    .link:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .link svg { width: 16px; height: 16px; }
-    a:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
-
-    /* Rodapé */
-    .rodape .coluna { padding-top: 32px; padding-bottom: 32px; }
-    .rodape p { margin: 0; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-text-secondary); }
-
-    /* Celular: botão na largura toda */
-    @media (max-width: 767px) {
-      .abertura { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
-      .texto { gap: 24px; }
-      .acoes { flex-direction: column; align-items: stretch; }
-      .botao { width: 100%; }
-      .link { justify-content: center; }
-      .rodape .coluna { padding-top: 24px; padding-bottom: 24px; }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .botao { transition: background-color 120ms ease; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurileide Alves · Product designer sênior</title>
+<meta name="description" content="Aurileide Alves, product designer sênior em Fortaleza. Atuando no mercado desde 2000.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<link rel="stylesheet" href="assets/css/ponto-tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/menu.js" defer></script>
 </head>
 <body>
-  <header class="topo">
-    <div class="coluna">
-      <span class="marca">aurileide</span>
-    </div>
-  </header>
-
-  <main>
-    <div class="coluna abertura">
-      <div class="texto">
-        <hr class="divider">
-        <p class="rotulo">Em manutenção</p>
-        <h1>Volto já.</h1>
-        <p class="descricao">Estou reorganizando o site e ele volta ao ar em breve. Enquanto isso, você pode falar comigo por e-mail ou pelo LinkedIn.</p>
-        <div class="acoes">
-          <a class="botao" href="mailto:aurileide@gmail.com">Envie um e-mail</a>
-          <a class="link" href="https://www.linkedin.com/in/aurileide/">Acesse o LinkedIn
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-          </a>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="navbar">
+  <div class="navbar__inner">
+    <a class="marca t-h5" href="index.html"><span class="ponto" aria-hidden="true"></span>aurileide</a>
+    <nav aria-label="Principal">
+      <ul class="navbar__links">
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="index.html#trabalhos">Trabalhos</a></li>
+          <li><a href="ponto.html">Ponto</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+    <!-- Pendente: botão "Currículo" (Button Primary Small) entra quando o PDF do currículo estiver no site. -->
+    <button class="navbar__menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg class="icon-menu" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg><svg class="icon-close" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Principal (celular)">
+    <ul class="menu__list">
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="index.html#trabalhos">Trabalhos</a></li>
+          <li><a href="ponto.html">Ponto</a></li>
+          <li><a href="sobre.html">Sobre</a></li>
+          <li><a href="contato.html">Contato</a></li>
+    </ul>
+  </nav>
+  <div class="menu__footer">
+    <!-- Pendente: botão "Currículo (PDF)" entra quando o PDF do currículo estiver no site. -->
+    <ul class="menu__contacts">
+      <li><a class="link-btn link-btn--small" href="mailto:aurileide@gmail.com">E-mail</a></li>
+      <li><a class="link-btn link-btn--small" href="https://www.linkedin.com/in/aurileide/">LinkedIn</a></li>
+    </ul>
+  </div>
+</div>
+<main id="conteudo" class="page-section content">
+  <div class="column">
+    <section class="hero" aria-labelledby="titulo-inicio">
+      <div class="hero__text">
+        <p class="t-overline">Product designer sênior</p>
+        <h1 class="t-display" id="titulo-inicio"><span class="hero__name">Aurileide</span> <span class="hero__name">Alves</span></h1>
+        <p class="t-body-large t-secondary t-reading">Atuando no mercado desde 2000, combino estratégia, design e tecnologia para criar experiências digitais que transformam negócios e impactam pessoas.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#trabalhos">Conferir portfólio</a>
+          <a class="btn btn--secondary" href="sobre.html">Sobre mim</a>
         </div>
       </div>
-    </div>
-  </main>
+      <div class="hero__ponto" aria-hidden="true"><span></span></div>
+    </section>
 
-  <footer class="rodape">
-    <div class="coluna">
-      <p>© 2026 Aurileide Alves</p>
+    <section class="block" id="trabalhos" aria-labelledby="titulo-trabalhos">
+      <hr class="divider-section">
+      <h2 class="t-h2" id="titulo-trabalhos">Trabalhos</h2>
+      <ul class="cards">
+        <li class="card">
+          <div class="card__image"><p class="t-caption">Imagem 3:2</p></div>
+          <p class="t-overline t-overline--accent">Design system</p>
+          <h3 class="t-h4">Ponto</h3>
+          <p class="t-body-small card__description">Design system pessoal inspirado na Bauhaus e em Kandinsky, construído do zero em Figma.</p>
+          <hr class="divider-local">
+          <p class="t-caption">Estudo de caso</p>
+          <a class="btn btn--secondary btn--small" href="ponto.html">Confira o estudo de caso</a>
+        </li>
+        <li class="card">
+          <div class="card__image"><p class="t-caption">Imagem 3:2</p></div>
+          <p class="t-overline t-overline--accent">Acervo</p>
+          <h3 class="t-h4">Mapoteca</h3>
+          <p class="t-body-small card__description">Acervo que cataloga e analisa cartazes políticos cearenses.</p>
+          <hr class="divider-local">
+          <p class="t-caption">Projeto pessoal</p>
+          <a class="btn btn--secondary btn--small" href="mapoteca/">Acesse o acervo</a>
+        </li>
+        <li class="card">
+          <div class="card__image"><p class="t-caption">Imagem 3:2</p></div>
+          <p class="t-overline t-overline--accent">Pesquisa</p>
+          <h3 class="t-h4">Taxonomia das etiquetas têxteis</h3>
+          <p class="t-body-small card__description">Pesquisa de doutorado sobre a simbologia das etiquetas têxteis.</p>
+          <hr class="divider-local">
+          <p class="t-caption">Em breve</p>
+        </li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer class="footer">
+  <div class="footer__inner">
+    <hr class="divider-section">
+    <div class="footer__cols">
+      <div class="footer__signature">
+        <a class="marca t-h5" href="index.html"><span class="ponto" aria-hidden="true"></span>aurileide</a>
+        <p class="t-body-small t-secondary">Product Designer Senior com foco em design financeiro e editorial. Transformando ideias em experiências desde 2000.</p>
+      </div>
+      <nav class="footer__group" aria-label="Páginas">
+        <p class="t-overline">Páginas</p>
+        <ul>
+            <li><a class="link-btn link-btn--small" href="index.html">Início</a></li>
+            <li><a class="link-btn link-btn--small" href="index.html#trabalhos">Trabalhos</a></li>
+            <li><a class="link-btn link-btn--small" href="ponto.html">Ponto</a></li>
+            <li><a class="link-btn link-btn--small" href="sobre.html">Sobre</a></li>
+            <li><a class="link-btn link-btn--small" href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="footer__group">
+        <p class="t-overline">Contato</p>
+        <ul>
+            <li><a class="link-btn link-btn--small" href="mailto:aurileide@gmail.com">E-mail</a></li>
+            <li><a class="link-btn link-btn--small" href="https://www.linkedin.com/in/aurileide/">LinkedIn</a></li>
+            <!-- Pendentes: Currículo (PDF), Lattes e ORCID, quando os endereços estiverem definidos. -->
+        </ul>
+      </div>
     </div>
-  </footer>
+    <hr class="divider-zone">
+    <p class="t-caption footer__bottom">© 2026 Aurileide · Feito com o Ponto</p>
+  </div>
+</footer>
 </body>
 </html>

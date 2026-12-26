@@ -3,67 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sobre mim | Coisas da Aurileide</title>
-<meta name="description" content="Eu sou Aurileide, mas pode me chamar de Auri. Trabalho com produtos digitais desde 2000 e com educação superior, desde 2012.">
-<link rel="icon" href="assets/img/logo.png" type="image/png">
+<title>Sobre · Aurileide Alves</title>
+<meta name="description" content="Trajetória de Aurileide Alves no design digital desde 2000.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap">
+<link rel="stylesheet" href="assets/css/ponto-tokens.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/menu.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#conteudo">Ir para o conteúdo</a>
-<header class="site-header"><div class="container bar"><a class="brand" href="index.html"><img src="assets/img/logo.png" alt="" width="40" height="36"><span>Coisas da Aurileide</span></a><nav class="site-nav" aria-label="Principal"><ul><li><a href="index.html">home</a></li><li class="has-sub"><a href="portfolio/index.html">portfólio</a><ul class="sub"><li><a href="portfolio/ebook.html">E-book</a></li><li><a href="portfolio/para-entidades.html">Para entidades</a></li><li><a href="portfolio/storyboards.html">Storyboards</a></li><li><a href="portfolio/usabilidade-formulario.html">Usabilidade de formulário</a></li></ul></li><li><a href="sobre.html" aria-current="page">sobre</a></li><li><a href="contato.html">contato</a></li><li class="lang"><a href="en/about.html" hreflang="en" lang="en">EN</a></li></ul></nav></div></header>
-<main id="conteudo">
-<section class="band band-light hero">
-<div class="container"><div class="grid" style="grid-template-columns: 464fr 645fr">
-<div class="col">
-<img src="assets/img/sobre/auri.jpg" alt="Foto de Aurileide" width="1280" height="1638" loading="eager">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="navbar">
+  <div class="navbar__inner">
+    <a class="marca t-h5" href="index.html"><span class="ponto" aria-hidden="true"></span>aurileide</a>
+    <nav aria-label="Principal">
+      <ul class="navbar__links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html#trabalhos">Trabalhos</a></li>
+          <li><a href="ponto.html">Ponto</a></li>
+          <li><a href="sobre.html" aria-current="page">Sobre</a></li>
+          <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+    <!-- Pendente: botão "Currículo" (Button Primary Small) entra quando o PDF do currículo estiver no site. -->
+    <button class="navbar__menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg class="icon-menu" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg><svg class="icon-close" viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Principal (celular)">
+    <ul class="menu__list">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html#trabalhos">Trabalhos</a></li>
+          <li><a href="ponto.html">Ponto</a></li>
+          <li><a href="sobre.html" aria-current="page">Sobre</a></li>
+          <li><a href="contato.html">Contato</a></li>
+    </ul>
+  </nav>
+  <div class="menu__footer">
+    <!-- Pendente: botão "Currículo (PDF)" entra quando o PDF do currículo estiver no site. -->
+    <ul class="menu__contacts">
+      <li><a class="link-btn link-btn--small" href="mailto:aurileide@gmail.com">E-mail</a></li>
+      <li><a class="link-btn link-btn--small" href="https://www.linkedin.com/in/aurileide/">LinkedIn</a></li>
+    </ul>
+  </div>
 </div>
-<div class="col">
-<h1 class="c-accent">Sobre mim</h1>
-<p>Eu sou Aurileide, mas pode me chamar de <strong>Auri</strong>. Trabalho com produtos digitais desde 2000 e com educação superior, desde 2012.</p>
-<p>Atualmente sou Product Designer no <a href="http://www.sicredi.com.br" target="_blank" rel="noopener">Sicredi</a>, e colaboro para construir a melhor experiência para nossos associados.</p>
-<p>Também atuei como Product Designer Lead voluntária no <a href="https://www.portallacrei.com.br/" target="_blank" rel="noopener">Portal Lacrei</a>, no squad da pessoa profissional (Fev - Maio 2022).</p>
-<p>Já passei algumas décadas na Academia. Tenho doutorado em Design (2017-2022, <a href="https://www.fa.ulisboa.pt/index.php/pt/cursos/doutoramento/design-dout" target="_blank" rel="noopener">Universidade de Lisboa</a>) e mestrado em Design (2014-2016, <a href="https://www.ufpe.br/ppgdesign" target="_blank" rel="noopener">UFPE</a>). Minhas pesquisas são na área de design de informação, motivadas pelos problemas que as pessoas vão enfrentando no dia a dia, na manipulação de informações.</p>
-<p>Adoro trabalhar em equipe e desenvolver soluções que sejam úteis para as pessoas resolverem seus problemas.</p>
-<p>Moro em Fortaleza, no Ceará e gosto de trabalhar remotamente, pois ganho qualidade de vida, aumento minha concentração e produtividade e ainda posso desempenhar meu papel de qualquer lugar do mundo. Até porque, amo viajar e não gosto de ficar muito tempo parada em um só lugar.</p>
-</div>
-</div></div>
-</section>
-<section class="band band-gray">
-<div class="container"><div class="grid cols-3">
-<div class="col">
-<h3>Design de interface e código</h3>
-<p>Comecei minha carreira em 2000 como web designer, o que me permitiu ganhar muita experiência construindo sites do zero, passando pela prototipação, pelo HTML e CSS até a publicação online e, claro, da manutenção e atualização do conteúdo.</p>
-</div>
-<div class="col">
-<h3>Prototipação</h3>
-<p>Durante meu trabalho com interfaces, tive a oportunidade de aperfeiçoar minhas habilidades de prototipagem. Lápis e papel são as melhores ferramentas de todos os tempos, e já vi muitas outras digitais irem e virem. Hoje, minhas favoritas são Illustrator, XD e Figma.</p>
-</div>
-<div class="col">
-<h3>Product Designer</h3>
-<p>Por 14 anos ajudei a montar times de design, conduzi o processo de design dos produtos e serviços e ajudei a entregar soluções digitais e não digitais para resolver problemas reais.</p>
-</div>
-</div></div>
-</section>
-<section class="band band-gray">
-<div class="container"><div class="grid cols-3">
-<div class="col">
-<h3>Pesquisa</h3>
-<p>Desde 2012 sou educadora e pesquisadora em design. Isso me permitiu ganhar uma grande experiência realizando entrevistas em profundidade e explorando métodos e técnicas de pesquisa com abordagem qualitativa, quantitativa e mista, de acordo com a necessidade.</p>
-</div>
-<div class="col">
-<h3>Professora</h3>
-<p>Há quase dez anos sou professora assistente de graduação em Design e Design Gráfico. Tenho orgulho de ver quantos dos meus alunos se tornaram profissionais de sucesso no mercado. Compartilhar conhecimento é algo que me faz muito feliz.</p>
-</div>
-<div class="col">
-<h3>Crochê, plantas, gatos e uma mala</h3>
-<p>Quando não estou trabalhando, adoro fazer crochê (como esta blusa da foto), desenhar, cuidar das plantas, brincar com meus gatos e assistir séries. Viajar e descobrir novas culturas, conhecer novas pessoas e formas de viver também são hábitos que cultivo. Tenho sempre a mala pronta..</p>
-</div>
-</div></div>
-</section>
+<main id="conteudo" class="page-section content">
+  <div class="column">
+    <section class="about-opening" aria-labelledby="titulo-sobre">
+      <figure class="about-opening__photo">
+        <img src="assets/img/auri-foto-pb-nov2026.jpg" width="900" height="1125" alt="Aurileide Alves sorrindo, de óculos e cabelos longos, em foto em preto e branco.">
+        <figcaption class="legenda legenda--direita"><p class="t-caption">Foto: novembro de 2026</p></figcaption>
+      </figure>
+      <div class="about-opening__text">
+        <div class="about-opening__title">
+          <p class="t-overline">Sobre</p>
+          <h1 class="t-h1" id="titulo-sobre">Minha trajetória</h1>
+        </div>
+        <p class="t-body-large t-reading">Eu sou Aurileide Alves, uma designer apaixonada por transformar problemas complexos em soluções elegantes e intuitivas. Minha jornada começou em 2000, uma época em que a web ainda estava descobrindo suas formas.</p>
+      </div>
+    </section>
+
+    <div class="two-columns">
+      <p>Ao longo de mais de duas décadas, vi o design digital evoluir de simples páginas estáticas para ecossistemas complexos. Hoje, meu foco está no design de produtos financeiros e sistemas editoriais, onde a precisão da informação e a acessibilidade são fundamentais.</p>
+      <p>Acredito que o bom design é aquele que não apenas resolve um problema, mas o faz com empatia, clareza e um toque de beleza que respeita a inteligência do usuário.</p>
+    </div>
+
+    <section class="block" aria-labelledby="titulo-experiencia">
+      <hr class="divider-section">
+      <h2 class="t-h2" id="titulo-experiencia">Experiência profissional</h2>
+      <ol class="timeline">
+        <li class="timeline__item">
+          <div class="timeline__marker" aria-hidden="true"><span class="ponto"></span></div>
+          <div class="timeline__text">
+            <p class="t-overline t-overline--accent">2022 – presente</p>
+            <h3 class="t-h4">Product Designer</h3>
+            <p class="timeline__subtitle">Sicredi</p>
+            <p class="timeline__description">Criando experiências para produtos financeiros, focando em estratégia de negócio, sistemas escaláveis e pesquisa com usuários.</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__marker" aria-hidden="true"><span class="ponto"></span></div>
+          <div class="timeline__text">
+            <p class="t-overline t-overline--accent">2013 – 2017</p>
+            <h3 class="t-h4">Coordenadora de curso</h3>
+            <p class="timeline__subtitle">Unifanor Wyden</p>
+            <p class="timeline__description">Coordenadora dos cursos de Design, Design Gráfico, Design de Moda, Design de Interiores, Publicidade e Propaganda, Jornalismo e Rádio, TV e Internet.</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__marker" aria-hidden="true"><span class="ponto"></span></div>
+          <div class="timeline__text">
+            <p class="t-overline t-overline--accent">2012 – 2021</p>
+            <h3 class="t-h4">Professora universitária</h3>
+            <p class="timeline__subtitle">Unifanor Wyden</p>
+            <p class="timeline__description">Professora das disciplinas de Comunicação Visual, Web Design, Design Digital, Design Multimídia, Metodologia do Design e Design Editorial.</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <div class="timeline__marker" aria-hidden="true"><span class="ponto"></span></div>
+          <div class="timeline__text">
+            <p class="t-overline t-overline--accent">2000 – 2012</p>
+            <h3 class="t-h4">Web designer</h3>
+            <p class="timeline__subtitle">Teia Digital</p>
+            <p class="timeline__description">Início da carreira focado em design visual, tipografia e desenvolvimento front-end inicial.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="titulo-convite">
+      <hr class="divider-section">
+      <h2 class="t-h2" id="titulo-convite">Vamos criar algo incrível?</h2>
+      <p class="t-body-large t-secondary t-reading">Estou sempre aberta a novos desafios e colaborações que busquem excelência em design.</p>
+      <a class="link-btn" href="mailto:aurileide@gmail.com">aurileide@gmail.com <svg viewBox="0 -960 960 960" aria-hidden="true" focusable="false"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/></svg></a>
+    </section>
+  </div>
 </main>
-<footer class="site-footer"><div class="container"><p><a href="mailto:aurileide@gmail.com">Gmail</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/aurileide/" target="_blank" rel="noopener">LinkedIn</a></p></div></footer>
+<footer class="footer">
+  <div class="footer__inner">
+    <hr class="divider-section">
+    <div class="footer__cols">
+      <div class="footer__signature">
+        <a class="marca t-h5" href="index.html"><span class="ponto" aria-hidden="true"></span>aurileide</a>
+        <p class="t-body-small t-secondary">Product Designer Senior com foco em design financeiro e editorial. Transformando ideias em experiências desde 2000.</p>
+      </div>
+      <nav class="footer__group" aria-label="Páginas">
+        <p class="t-overline">Páginas</p>
+        <ul>
+            <li><a class="link-btn link-btn--small" href="index.html">Início</a></li>
+            <li><a class="link-btn link-btn--small" href="index.html#trabalhos">Trabalhos</a></li>
+            <li><a class="link-btn link-btn--small" href="ponto.html">Ponto</a></li>
+            <li><a class="link-btn link-btn--small" href="sobre.html">Sobre</a></li>
+            <li><a class="link-btn link-btn--small" href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="footer__group">
+        <p class="t-overline">Contato</p>
+        <ul>
+            <li><a class="link-btn link-btn--small" href="mailto:aurileide@gmail.com">E-mail</a></li>
+            <li><a class="link-btn link-btn--small" href="https://www.linkedin.com/in/aurileide/">LinkedIn</a></li>
+            <!-- Pendentes: Currículo (PDF), Lattes e ORCID, quando os endereços estiverem definidos. -->
+        </ul>
+      </div>
+    </div>
+    <hr class="divider-zone">
+    <p class="t-caption footer__bottom">© 2026 Aurileide · Feito com o Ponto</p>
+  </div>
+</footer>
 </body>
 </html>
